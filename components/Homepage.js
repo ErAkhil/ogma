@@ -7,6 +7,7 @@ import {
 import { Breadcrumb, Layout, Menu, theme, Table } from "antd";
 import InputBox from "./textArea";
 import CustomButton from "./Button";
+import QueryData from "./Querydata";
 
 const { Header, Content, Sider } = Layout;
 
@@ -149,7 +150,9 @@ const App = () => {
           </Content>
         </Layout>
       </Layout>
-      <Table columns={columns} dataSource={responseData} />;
+      {responseData && (
+        <QueryData columns={columns} responseData={responseData}></QueryData>
+      )}
     </Layout>
   );
 };
