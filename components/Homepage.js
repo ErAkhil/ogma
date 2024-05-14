@@ -1,51 +1,25 @@
 import React, { useState } from "react";
-import {
-  LaptopOutlined,
-  NotificationOutlined,
-  UserOutlined,
-} from "@ant-design/icons";
-import { Breadcrumb, Layout, Menu, theme, Table } from "antd";
+import { Layout } from "antd";
 import InputBox from "./textArea";
 import CustomButton from "./Button";
 import QueryData from "./Querydata";
 
 const { Header, Content, Sider } = Layout;
-
-const type = ["Query Editor", "Dashboard", "Template"];
-
-const items1 = ["1", "2", "3"].map((key) => ({
-  key,
-  label: `nav ${key}`,
-}));
-
-const items2 = [UserOutlined, LaptopOutlined, NotificationOutlined].map(
-  (icon, index) => {
-    const key = String(index + 1);
-    return {
-      key: `sub${key}`,
-      icon: React.createElement(icon),
-      label: type[key - 1],
-      children: new Array(4).fill(null).map((_, j) => {
-        const subKey = index * 4 + j + 1;
-        return {
-          key: subKey,
-          label: `option${subKey}`,
-        };
-      }),
-    };
-  }
-);
+import Headers from "./Header";
+import MenuBar from "../components/Menu";
 
 const App = () => {
   const [sqlQuery, setQuery] = useState("");
   const [responseData, setResponseData] = useState(null);
 
-  const {
-    token: { colorBgContainer, borderRadiusLG },
-  } = theme.useToken();
+  // const {
+  //   token: { colorBgContainer, borderRadiusLG },
+  // } = theme.useToken();
+
+  const colorBgContainer = "#121416";
+  const borderRadiusLG = "10px";
 
   const handleQueryChange = (e) => {
-    console.log("Query", e.target.value);
     setQuery(e.target.value);
   };
 
@@ -83,46 +57,15 @@ const App = () => {
 
   return (
     <Layout>
-      <Header
-        style={{
-          display: "flex",
-          alignItems: "center",
-        }}
-      >
-        <div className="demo-logo" />
-        {/* <Menu
-          theme="dark"
-          mode="horizontal"
-          defaultSelectedKeys={["2"]}
-          items={items1}
-          style={{
-            flex: 1,
-            minWidth: 0,
-          }}
-        /> */}
-      </Header>
+      <Headers></Headers>
       <Layout>
-        <Sider
-          width={200}
-          style={{
-            background: colorBgContainer,
-          }}
-        >
-          <Menu
-            theme="dark"
-            mode="inline"
-            defaultSelectedKeys={["1"]}
-            defaultOpenKeys={["sub1"]}
-            style={{
-              height: "100%",
-              borderRight: 0,
-            }}
-            items={items2}
-          />
+        <Sider width={200}>
+          <MenuBar></MenuBar>
         </Sider>
         <Layout
           style={{
             padding: "0 24px 24px",
+            background: colorBgContainer,
           }}
         >
           <Content

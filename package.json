@@ -7,12 +7,19 @@
   },
   "dependencies": {
     "@ant-design/icons": "^5.3.7",
+    "@editorjs/paragraph": "^2.11.4",
+    "@lexical/react": "^0.15.0",
+    "@tiptap/pm": "^2.3.2",
+    "@tiptap/react": "^2.3.2",
+    "@tiptap/starter-kit": "^2.3.2",
     "antd": "^5.17.0",
     "chart.js": "^4.4.2",
+    "lexical": "^0.15.0",
     "next": "latest",
     "react": "18.2.0",
     "react-chartjs-2": "^5.2.0",
-    "react-dom": "18.2.0"
+    "react-dom": "18.2.0",
+    "react-draft-wysiwyg": "^1.15.0"
   },
   "engines": {
     "node": ">=18"

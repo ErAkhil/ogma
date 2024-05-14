@@ -1,4 +1,5 @@
 import Homepage from "../components/Homepage";
+// import "../styles/global.css";
 
 export default function Home() {
   return (
