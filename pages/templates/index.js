@@ -2,7 +2,7 @@ import { Layout } from "antd";
 import Headers from "../../components/Header";
 import MenuBar from "../../components/Menu";
 // import CreateTemplate from "../../components/template";
-import EditorComponent from "../../components/Editor";
+import LexicalEditor from "../../components/Lexical";
 
 export default function Templates() {
   return (
@@ -10,8 +10,7 @@ export default function Templates() {
       <Headers></Headers>
       <Layout style={{ background: "#121416" }}>
         <MenuBar></MenuBar>
-        {/* <CreateTemplate></CreateTemplate> */}
-        <EditorComponent></EditorComponent>
+        <LexicalEditor />
       </Layout>
     </Layout>
   );
