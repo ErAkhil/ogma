@@ -23,6 +23,8 @@ import CodeHighlightPlugin from "./plugins/CodeHighlightPlugin";
 import AutoLinkPlugin from "./plugins/AutoLinkPlugin";
 import styles from "../styles/Lexical.module.css";
 // import { LexicalAutoEmbedPlugin } from "@lexical/react/LexicalAutoEmbedPlugin";
+import BarChart from "../components/echartsBar";
+import { useState } from "react";
 
 function Placeholder() {
   return (
@@ -55,31 +57,48 @@ const editorConfig = {
 };
 
 export default function LexicalEditor() {
+  const [barData, setBarData] = useState(null);
+
+  console.log("Lexical");
+
+  const handleChildStateChange = (visData) => {
+    // Do something with the new state received from the child
+    console.log("visData", visData);
+    setBarData(visData);
+  };
+
   return (
-    <LexicalComposer initialConfig={editorConfig}>
-      <div className={styles["editor-container"]}>
-        <NoSSR>
-          <ToolbarPlugin />
-        </NoSSR>
-        <div className={styles["editor-inner"]}>
-          <RichTextPlugin
-            contentEditable={
-              <ContentEditable className={styles["editor-input"]} />
-            }
-            placeholder={<Placeholder />}
-            ErrorBoundary={LexicalErrorBoundary}
-          />
-          <HistoryPlugin />
-          {/* <TreeViewPlugin /> */}
-          <AutoFocusPlugin />
-          <CodeHighlightPlugin />
-          <ListPlugin />
-          <LinkPlugin />
-          <AutoLinkPlugin />
-          <ListMaxIndentLevelPlugin maxDepth={7} />
-          <MarkdownShortcutPlugin transformers={TRANSFORMERS} />
+    <>
+      <LexicalComposer initialConfig={editorConfig}>
+        <div className={styles["editor-container"]}>
+          <NoSSR>
+            <ToolbarPlugin onSelectState={handleChildStateChange} />
+          </NoSSR>
+          <div className={styles["editor-inner"]}>
+            <RichTextPlugin
+              contentEditable={
+                <ContentEditable className={styles["editor-input"]} />
+              }
+              placeholder={<Placeholder />}
+              ErrorBoundary={LexicalErrorBoundary}
+            />
+            <HistoryPlugin />
+            {/* <TreeViewPlugin /> */}
+            <AutoFocusPlugin />
+            <CodeHighlightPlugin />
+            <ListPlugin />
+            <LinkPlugin />
+            <AutoLinkPlugin />
+            <ListMaxIndentLevelPlugin maxDepth={7} />
+            <MarkdownShortcutPlugin transformers={TRANSFORMERS} />
+            {barData && (
+              <div>
+                <BarChart data={barData}></BarChart>
+              </div>
+            )}
+          </div>
         </div>
-      </div>
-    </LexicalComposer>
+      </LexicalComposer>
+    </>
   );
 }

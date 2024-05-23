@@ -569,7 +569,7 @@ function FontFamilyDropdown({ editor, toolbarRef }) {
   );
 }
 
-export default function ToolbarPlugin() {
+export default function ToolbarPlugin({ onSelectState }) {
   const [editor] = useLexicalComposerContext();
   const toolbarRef = useRef(null);
   const [canUndo, setCanUndo] = useState(false);
@@ -588,6 +588,14 @@ export default function ToolbarPlugin() {
   const [isCode, setIsCode] = useState(false);
   const [fontFamily, setFontFamily] = useState("Arial");
   const [showPopUp, setShowPopUp] = useState(false);
+  const [selectedOption, setSelectedOption] = useState(null);
+
+  // Callback function to receive selected values
+  const handleOptionSelect = (selectedValues) => {
+    console.log("selectedValues", selectedValues);
+    setSelectedOption(selectedValues);
+    onSelectState(selectedValues);
+  };
 
   const updateToolbar = useCallback(() => {
     const selection = $getSelection();
@@ -884,7 +892,7 @@ export default function ToolbarPlugin() {
           >
             <p style={{ color: "white" }}>Insert</p>
           </button>{" "} */}
-          <ShowVisualOptions />
+          <ShowVisualOptions onSelect={handleOptionSelect} />
         </>
       )}
     </div>
