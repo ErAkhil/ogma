@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Button, Modal, Menu } from "antd";
 
 import {
@@ -14,48 +14,30 @@ import {
 const ShowVisualOptions = ({ onSelect }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState(null);
+  const [responseData, setResponseData] = useState(null);
 
-  const data = [
-    {
-      id: 1,
-      name: "Query1",
-      data: [
-        { label: "Category 1", value: 20 },
-        { label: "Category 2", value: 35 },
-        { label: "Category 3", value: 48 },
-        { label: "Category 4", value: 25 },
-        { label: "Category 5", value: 40 },
-      ],
-    },
-    [
-      {
-        id: 2,
-        name: "Query2",
-        data: [
-          { label: "Category 1", value: 30 },
-          { label: "Category 2", value: 45 },
-          { label: "Category 3", value: 30 },
-          { label: "Category 4", value: 65 },
-          { label: "Category 5", value: 70 },
-        ],
-      },
-    ],
-    [
-      {
-        id: 3,
-        name: "Query3",
-        data: [
-          { label: "Category 1", value: 64 },
-          { label: "Category 2", value: 76 },
-          { label: "Category 3", value: 34 },
-          { label: "Category 4", value: 54 },
-          { label: "Category 5", value: 76 },
-        ],
-      },
-    ],
-  ];
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch("http://localhost:8000/getQueries");
 
-  const [queryData, setQueryData] = useState(data);
+        if (!response.ok) {
+          throw new Error("Network response was not ok");
+        }
+
+        const jsonData = await response.json();
+        console.log(jsonData);
+
+        setResponseData(jsonData);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+    };
+
+    fetchData(); // Call the fetchData function when the component mounts
+  }, []);
+
+  // const [queryData, setQueryData] = useState(data);
 
   const items = [
     {
@@ -116,7 +98,7 @@ const ShowVisualOptions = ({ onSelect }) => {
   };
 
   const handleMenuClick = (e) => {
-    const selectedItem = items.find((item) => item.key === e.key);
+    const selectedItem = responseData.find((item) => item.key === e.key);
     setSelectedOption(selectedItem.data);
   };
 
@@ -151,7 +133,7 @@ const ShowVisualOptions = ({ onSelect }) => {
             mode="inline"
             theme="dark"
             inlineCollapsed={collapsed}
-            items={items}
+            items={responseData}
             onClick={handleMenuClick}
           />
         </div>
