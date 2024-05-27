@@ -85,6 +85,12 @@ const App = () => {
               {/* <CustomButton text="Save"></CustomButton> */}
               <div style={{ paddingLeft: 10 }}>
                 <CustomButton
+                  text="Save"
+                  onClick={handleExecute}
+                ></CustomButton>
+              </div>
+              <div style={{ paddingLeft: 10 }}>
+                <CustomButton
                   text="Execute"
                   onClick={handleExecute}
                 ></CustomButton>
