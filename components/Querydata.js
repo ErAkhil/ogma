@@ -10,7 +10,6 @@ const QueryData = ({ columns, responseData }) => {
   const handleSwitchChange = (checked) => {
     setShowSecond(checked);
   };
-
   return (
     <div>
       <div className={styles.switchContainer}>
