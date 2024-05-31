@@ -25,6 +25,7 @@ import styles from "../styles/Lexical.module.css";
 // import { LexicalAutoEmbedPlugin } from "@lexical/react/LexicalAutoEmbedPlugin";
 import BarChart from "../components/echartsBar";
 import { useState } from "react";
+// import { usePDF } from "react-to-pdf";
 
 function Placeholder() {
   return (
@@ -58,12 +59,10 @@ const editorConfig = {
 
 export default function LexicalEditor() {
   const [barData, setBarData] = useState(null);
-
-  console.log("Lexical");
+  // const { toPDF, targetRef } = usePDF({ filename: "page.pdf" });
 
   const handleChildStateChange = (visData) => {
     // Do something with the new state received from the child
-    console.log("visData", visData);
     setBarData(visData);
   };
 
@@ -74,6 +73,7 @@ export default function LexicalEditor() {
           <NoSSR>
             <ToolbarPlugin onSelectState={handleChildStateChange} />
           </NoSSR>
+          {/* <button onClick={() => toPDF()}>Download PDF</button> */}
           <div className={styles["editor-inner"]}>
             <RichTextPlugin
               contentEditable={

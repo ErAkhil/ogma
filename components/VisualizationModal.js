@@ -1,16 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Button, Modal, Menu } from "antd";
 
-import {
-  AppstoreOutlined,
-  ContainerOutlined,
-  DesktopOutlined,
-  MailOutlined,
-  MenuFoldOutlined,
-  MenuUnfoldOutlined,
-  PieChartOutlined,
-} from "@ant-design/icons";
-
 const ShowVisualOptions = ({ onSelect }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState(null);
@@ -36,47 +26,6 @@ const ShowVisualOptions = ({ onSelect }) => {
 
     fetchData(); // Call the fetchData function when the component mounts
   }, []);
-
-  // const [queryData, setQueryData] = useState(data);
-
-  const items = [
-    {
-      key: "1",
-      // icon: <PieChartOutlined />,
-      label: "Option 1",
-      data: [
-        { label: "Category 1", value: 20 },
-        { label: "Category 2", value: 35 },
-        { label: "Category 3", value: 48 },
-        { label: "Category 4", value: 25 },
-        { label: "Category 5", value: 40 },
-      ],
-    },
-    {
-      key: "2",
-      // icon: <DesktopOutlined />,
-      label: "Option 2",
-      data: [
-        { label: "Category 1", value: 30 },
-        { label: "Category 2", value: 45 },
-        { label: "Category 3", value: 30 },
-        { label: "Category 4", value: 65 },
-        { label: "Category 5", value: 70 },
-      ],
-    },
-    {
-      key: "3",
-      // icon: <ContainerOutlined />,
-      label: "Option 3",
-      data: [
-        { label: "Category 1", value: 20 },
-        { label: "Category 2", value: 35 },
-        { label: "Category 3", value: 48 },
-        { label: "Category 4", value: 25 },
-        { label: "Category 5", value: 40 },
-      ],
-    },
-  ];
 
   const [collapsed, setCollapsed] = useState(false);
   const toggleCollapsed = () => {
