@@ -38,8 +38,9 @@ const QueryData = ({ columns, responseData }) => {
           checked={showSecond}
           onChange={handleSwitchChange}
           trackPadding={10}
+          style={{ color: "white" }}
         />
-        <p>Visualization</p>
+        <p style={{ color: "white" }}>Visualization</p>
       </div>
       <br />
       {showSecond ? (

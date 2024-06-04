@@ -9,6 +9,8 @@ import Headers from "./Header";
 import MenuBar from "../components/Menu";
 // import Notify from "../components/notifications/Notify";
 import { notification } from "antd";
+import Notification from "./NotificationContext";
+import { useNotification } from "./NotificationContext";
 
 const App = () => {
   const [sqlQuery, setQuery] = useState("");
@@ -18,6 +20,7 @@ const App = () => {
     queryTitle: "Untitled",
     sqlQuery: "",
   });
+  const openNotification = useNotification();
 
   // const {
   //   token: { colorBgContainer, borderRadiusLG },
@@ -26,23 +29,23 @@ const App = () => {
   const colorBgContainer = "#121416";
   const borderRadiusLG = "10px";
 
-  const Context = React.createContext({
-    name: "Default",
-  });
+  // const Context = React.createContext({
+  //   name: "Default",
+  // });
 
-  const showNotify = (placement) => {
-    const [api, contextHolder] = notification.useNotification();
-    const openNotification = (placement) => {
-      api.info({
-        message: `Notification ${placement}`,
-        description: (
-          <Context.Consumer>{({ name }) => `Hello, ${name}!`}</Context.Consumer>
-        ),
-        placement,
-      });
-    };
-    openNotification(placement);
-  };
+  // const showNotify = (placement) => {
+  //   const [api, contextHolder] = notification.useNotification();
+  //   const openNotification = (placement) => {
+  //     api.info({
+  //       message: `Notification ${placement}`,
+  //       description: (
+  //         <Context.Consumer>{({ name }) => `Hello, ${name}!`}</Context.Consumer>
+  //       ),
+  //       placement,
+  //     });
+  //   };
+  //   openNotification(placement);
+  // };
 
   const handleQueryChange = (e) => {
     // setQuery(e.target.value);
@@ -95,6 +98,7 @@ const App = () => {
       // showNotify("topRight");
     } catch (error) {
       console.error("Error fetching data:", error);
+      openNotification("top", "Saved", "Your SQL query has been saved.");
     }
   }
 
@@ -148,13 +152,15 @@ const App = () => {
               </div>
             </div>
           </Content>
+          {responseData && (
+            <QueryData
+              columns={columns}
+              responseData={responseData}
+            ></QueryData>
+          )}
         </Layout>
       </Layout>
       {/* {queryData && showNotify("topRight")} */}
-
-      {responseData && (
-        <QueryData columns={columns} responseData={responseData}></QueryData>
-      )}
     </Layout>
   );
 };
