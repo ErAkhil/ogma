@@ -10,12 +10,16 @@
     "@lexical/react": "^0.15.0",
     "antd": "^5.17.0",
     "chart.js": "^4.4.2",
+    "docx-jsx": "^0.0.2",
+    "docx-react": "^1.0.6",
     "echarts-for-react": "^3.0.2",
+    "file-saver": "^2.0.5",
     "next": "latest",
     "react": "18.2.0",
     "react-chartjs-2": "^5.2.0",
     "react-dom": "18.2.0",
-    "react-no-ssr": "^1.1.0"
+    "react-no-ssr": "^1.1.0",
+    "react-to-pdf": "^1.0.1"
   },
   "engines": {
     "node": ">=18"

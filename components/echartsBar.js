@@ -3,8 +3,8 @@ import ReactEcharts from "echarts-for-react";
 
 const BarChart = ({ data }) => {
   // Specify chart configuration and data
-  const l = data.map((item) => item.label);
-  const y = data.map((item) => item.value);
+  // const l = data.map((item) => item.label);
+  // const y = data.map((item) => item.value);
 
   const options = {
     // title: {

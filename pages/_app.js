@@ -2,11 +2,16 @@
 import React from "react";
 import App from "next/app";
 import "../styles/global.css"; // import global styles
+import { NotificationProvider } from "../components/NotificationContext";
 
 class MyApp extends App {
   render() {
     const { Component, pageProps } = this.props;
-    return <Component {...pageProps} />;
+    return (
+      <NotificationProvider>
+        <Component {...pageProps} />;
+      </NotificationProvider>
+    );
   }
 }
 
