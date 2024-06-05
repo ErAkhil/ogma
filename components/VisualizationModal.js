@@ -4,7 +4,7 @@ import { Button, Modal, Menu } from "antd";
 const ShowVisualOptions = ({ onSelect }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState(null);
-  const [responseData, setResponseData] = useState(null);
+  const [responseData, setResponseData] = useState(items);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -20,7 +20,8 @@ const ShowVisualOptions = ({ onSelect }) => {
 
         setResponseData(jsonData);
       } catch (error) {
-        console.error("Error fetching data:", error);
+        //console.error("Error fetching data:", error);
+        setResponseData(items);
       }
     };
 
@@ -57,16 +58,17 @@ const ShowVisualOptions = ({ onSelect }) => {
         Insert
       </Button>
       <Modal
-        title="Basic Modal"
+        title="Chart library"
         open={isModalOpen}
         onOk={handleOk}
         onCancel={handleCancel}
       >
         <div
           style={{
-            width: 256,
+            width: 1500,
           }}
         >
+          <LayoutGrid />
           {/* <Button
             type="primary"
             onClick={toggleCollapsed}
@@ -76,7 +78,7 @@ const ShowVisualOptions = ({ onSelect }) => {
           >
             {collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
           </Button> */}
-          <Menu
+          {/* <Menu
             defaultSelectedKeys={["1"]}
             defaultOpenKeys={["sub1"]}
             mode="inline"
@@ -84,7 +86,7 @@ const ShowVisualOptions = ({ onSelect }) => {
             inlineCollapsed={collapsed}
             items={responseData}
             onClick={handleMenuClick}
-          />
+          /> */}
         </div>
       </Modal>
     </>
