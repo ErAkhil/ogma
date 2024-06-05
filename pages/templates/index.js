@@ -3,6 +3,7 @@ import Headers from "../../components/Header";
 import MenuBar from "../../components/Menu";
 // import CreateTemplate from "../../components/template";
 import LexicalEditor from "../../components/Lexical";
+import ChartLibrary from "../../components/ChartLibrary";
 
 export default function Templates() {
   return (
