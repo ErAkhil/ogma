@@ -3,7 +3,7 @@ import Headers from "../../components/Header";
 import MenuBar from "../../components/Menu";
 // import CreateTemplate from "../../components/template";
 import LexicalEditor from "../../components/Lexical";
-import ChartLibrary from "../../components/ChartLibrary";
+import TemplateOption from "../../components/TemplateOption";
 
 export default function Templates() {
   return (
@@ -11,6 +11,7 @@ export default function Templates() {
       <Headers></Headers>
       <Layout style={{ background: "#121416" }}>
         <MenuBar></MenuBar>
+        <TemplateOption></TemplateOption>
         <LexicalEditor />
       </Layout>
     </Layout>
