@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useEffect } from "react";
 import ExampleTheme from "./themes/ExampleTheme";
 import { LexicalComposer } from "@lexical/react/LexicalComposer";
 import { RichTextPlugin } from "@lexical/react/LexicalRichTextPlugin";
@@ -29,6 +29,7 @@ import styles from "../styles/Lexical.module.css";
 import BarChart from "../components/echartsBar";
 import CustomButton from "./Button";
 // import { usePDF } from "react-to-pdf";
+import { useNotification } from "./NotificationContext";
 
 function Placeholder() {
   return (
@@ -36,36 +37,89 @@ function Placeholder() {
   );
 }
 
-const editorConfig = {
-  // editorState:
-  //   '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"jkdadjkdsk ","type":"text","version":1}],"direction":"ltr","format":"center","indent":0,"type":"paragraph","version":1,"textFormat":0}],"direction":"ltr","format":"","indent":0,"type":"root","version":1}}',
-  // The editor theme
-  theme: ExampleTheme,
-  // Handling of errors during update
-  onError(error) {
-    throw error;
-  },
+// const editorConfig = {
+//   // editorState:
+//   //   '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"jkdadjkdsk ","type":"text","version":1}],"direction":"ltr","format":"center","indent":0,"type":"paragraph","version":1,"textFormat":0}],"direction":"ltr","format":"","indent":0,"type":"root","version":1}}',
 
-  // Any custom nodes go here
-  nodes: [
-    HeadingNode,
-    ListNode,
-    ListItemNode,
-    QuoteNode,
-    CodeNode,
-    CodeHighlightNode,
-    TableNode,
-    TableCellNode,
-    TableRowNode,
-    AutoLinkNode,
-    LinkNode,
-  ],
-};
+//   // The editor theme
+//   theme: ExampleTheme,
+//   // Handling of errors during update
+//   onError(error) {
+//     throw error;
+//   },
+
+//   // Any custom nodes go here
+//   nodes: [
+//     HeadingNode,
+//     ListNode,
+//     ListItemNode,
+//     QuoteNode,
+//     CodeNode,
+//     CodeHighlightNode,
+//     TableNode,
+//     TableCellNode,
+//     TableRowNode,
+//     AutoLinkNode,
+//     LinkNode,
+//   ],
+// };
 
 export default function LexicalEditor() {
-  const [barData, setBarData] = useState(null);
+  const lexicalEditorConfig = {
+    // editorState:
+    //   '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"jkdadjkdsk ","type":"text","version":1}],"direction":"ltr","format":"center","indent":0,"type":"paragraph","version":1,"textFormat":0}],"direction":"ltr","format":"","indent":0,"type":"root","version":1}}',
+
+    // The editor theme
+    theme: ExampleTheme,
+    // Handling of errors during update
+    onError(error) {
+      throw error;
+    },
+
+    // Any custom nodes go here
+    nodes: [
+      HeadingNode,
+      ListNode,
+      ListItemNode,
+      QuoteNode,
+      CodeNode,
+      CodeHighlightNode,
+      TableNode,
+      TableCellNode,
+      TableRowNode,
+      AutoLinkNode,
+      LinkNode,
+    ],
+  };
+
+  const [editorConfig, setEditorConfig] = useState(lexicalEditorConfig);
   const [lexicalEditorState, setEditorSate] = useState("");
+  const [visId, setVisId] = useState(null);
+  const [templateName, setTemplateName] = useState("Demo Template");
+  const [barData, setBarData] = useState(null);
+  const [templatesData, setTemplatesData] = useState(null);
   // const { toPDF, targetRef } = usePDF({ filename: "page.pdf" });
+
+  const openNotification = useNotification();
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch("http://localhost:8000/getTemplates");
+
+        if (!response.ok) {
+          throw new Error("Network response was not ok");
+        }
+
+        const jsonData = await response.json();
+        setTemplatesData(jsonData);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+      }
+    };
+
+    fetchData(); // Call the fetchData function when the component mounts
+  }, []);
 
   const handleChildStateChange = (visData) => {
     // Do something with the new state received from the child
@@ -74,11 +128,11 @@ export default function LexicalEditor() {
 
   const handleSave = async () => {
     const reqData = {
-      id: 1,
-      template_name: "Temp",
+      id: visId,
+      template_name: templateName,
       template_data: {
-        content: "sdkjlwkdkel",
-        vis_data: {},
+        content: lexicalEditorState,
+        vis_data: barData,
       },
     };
     try {
@@ -87,7 +141,7 @@ export default function LexicalEditor() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify(reqData),
       });
 
       if (!response.ok) {
@@ -100,8 +154,8 @@ export default function LexicalEditor() {
 
       openNotification(
         "topRight",
-        "Saved",
-        "Visualisation has been saved successfully."
+        "Template Saved",
+        "Template has been saved successfully."
       );
       // showNotify("topRight");
     } catch (error) {
