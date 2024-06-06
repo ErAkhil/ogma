@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { Button, Modal, Menu } from "antd";
+import LayoutGrid from "./LayoutGrid";
 
 const ShowVisualOptions = ({ onSelect }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState(null);
-  const [responseData, setResponseData] = useState(items);
+  const [responseData, setResponseData] = useState(null);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -64,21 +65,12 @@ const ShowVisualOptions = ({ onSelect }) => {
         onCancel={handleCancel}
       >
         <div
-          style={{
-            width: 1500,
-          }}
+        // style={{
+        //   width: 1500,
+        // }}
         >
-          <LayoutGrid />
-          {/* <Button
-            type="primary"
-            onClick={toggleCollapsed}
-            style={{
-              marginBottom: 16,
-            }}
-          >
-            {collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
-          </Button> */}
-          {/* <Menu
+          {/* <LayoutGrid /> */}
+          <Menu
             defaultSelectedKeys={["1"]}
             defaultOpenKeys={["sub1"]}
             mode="inline"
@@ -86,7 +78,7 @@ const ShowVisualOptions = ({ onSelect }) => {
             inlineCollapsed={collapsed}
             items={responseData}
             onClick={handleMenuClick}
-          /> */}
+          />
         </div>
       </Modal>
     </>
