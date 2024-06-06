@@ -36,7 +36,6 @@ const App = () => {
 
   async function handleExecute() {
     try {
-      console.log("", sqlQuery);
       const response = await fetch("http://localhost:8000/executeQuery", {
         method: "POST",
         headers: {

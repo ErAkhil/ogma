@@ -9,7 +9,6 @@ import { useNotification } from "./NotificationContext";
 const { Option } = Select;
 
 const QueryData = ({ columns, responseData, queryId }) => {
-  console.log("res", responseData);
   const [showSecond, setShowSecond] = useState(false);
   const [xAxis, setXAxis] = useState(null);
   const [yAxis, setYAxis] = useState(null);
