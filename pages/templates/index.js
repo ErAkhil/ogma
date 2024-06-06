@@ -4,6 +4,7 @@ import MenuBar from "../../components/Menu";
 // import CreateTemplate from "../../components/template";
 import LexicalEditor from "../../components/Lexical";
 import TemplateOption from "../../components/TemplateOption";
+import PropertyBar from "../../components/PropertyBar";
 
 export default function Templates() {
   return (
@@ -13,6 +14,7 @@ export default function Templates() {
         <MenuBar></MenuBar>
         <TemplateOption></TemplateOption>
         <LexicalEditor />
+        <PropertyBar />
       </Layout>
     </Layout>
   );

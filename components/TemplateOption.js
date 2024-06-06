@@ -37,7 +37,7 @@ function TemplateOption() {
   };
 
   return (
-    <Sider theme="dark">
+    <Sider>
       <div
         style={{
           display: "flex",
