@@ -1,6 +1,9 @@
+import { useState, useRef } from "react";
 import ExampleTheme from "./themes/ExampleTheme";
 import { LexicalComposer } from "@lexical/react/LexicalComposer";
 import { RichTextPlugin } from "@lexical/react/LexicalRichTextPlugin";
+// import { LexicalOnChangePlugin } from "@lexical/react/LexicalOnChangePlugin";
+import { OnChangePlugin } from "@lexical/react/LexicalOnChangePlugin";
 import { ContentEditable } from "@lexical/react/LexicalContentEditable";
 import { HistoryPlugin } from "@lexical/react/LexicalHistoryPlugin";
 import { AutoFocusPlugin } from "@lexical/react/LexicalAutoFocusPlugin";
@@ -24,7 +27,7 @@ import AutoLinkPlugin from "./plugins/AutoLinkPlugin";
 import styles from "../styles/Lexical.module.css";
 // import { LexicalAutoEmbedPlugin } from "@lexical/react/LexicalAutoEmbedPlugin";
 import BarChart from "../components/echartsBar";
-import { useState } from "react";
+import CustomButton from "./Button";
 // import { usePDF } from "react-to-pdf";
 
 function Placeholder() {
@@ -34,6 +37,8 @@ function Placeholder() {
 }
 
 const editorConfig = {
+  // editorState:
+  //   '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"jkdadjkdsk ","type":"text","version":1}],"direction":"ltr","format":"center","indent":0,"type":"paragraph","version":1,"textFormat":0}],"direction":"ltr","format":"","indent":0,"type":"root","version":1}}',
   // The editor theme
   theme: ExampleTheme,
   // Handling of errors during update
@@ -59,11 +64,54 @@ const editorConfig = {
 
 export default function LexicalEditor() {
   const [barData, setBarData] = useState(null);
+  const [lexicalEditorState, setEditorSate] = useState("");
   // const { toPDF, targetRef } = usePDF({ filename: "page.pdf" });
 
   const handleChildStateChange = (visData) => {
     // Do something with the new state received from the child
     setBarData(visData);
+  };
+
+  const handleSave = async () => {
+    const reqData = {
+      id: 1,
+      template_name: "Temp",
+      template_data: {
+        content: "sdkjlwkdkel",
+        vis_data: {},
+      },
+    };
+    try {
+      const response = await fetch("http://localhost:8000/saveTemplate", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      if (!response.ok) {
+        throw new Error("Network response was not ok");
+      }
+
+      const jsonData = await response.json();
+
+      setVisId(jsonData.id);
+
+      openNotification(
+        "topRight",
+        "Saved",
+        "Visualisation has been saved successfully."
+      );
+      // showNotify("topRight");
+    } catch (error) {
+      console.error("Error fetching data:", error);
+    }
+  };
+
+  const handleChange = (editorState) => {
+    // const editorData = JSON.stringify(editorState);
+    setEditorSate(JSON.stringify(editorState));
   };
 
   return (
@@ -77,11 +125,16 @@ export default function LexicalEditor() {
           <div className={styles["editor-inner"]}>
             <RichTextPlugin
               contentEditable={
-                <ContentEditable className={styles["editor-input"]} />
+                <ContentEditable
+                  className={styles["editor-input"]}
+                  onChange={handleChange}
+                />
               }
               placeholder={<Placeholder />}
               ErrorBoundary={LexicalErrorBoundary}
             />
+            {/* <LexicalOnChangePlugin onChange={handleChange} /> */}
+            <OnChangePlugin onChange={handleChange} />
             <HistoryPlugin />
             {/* <TreeViewPlugin /> */}
             <AutoFocusPlugin />
@@ -96,6 +149,7 @@ export default function LexicalEditor() {
                 <BarChart data={barData}></BarChart>
               </div>
             )}
+            <CustomButton text="Save" onClick={handleSave} />
           </div>
         </div>
       </LexicalComposer>

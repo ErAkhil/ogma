@@ -100,3 +100,8 @@
 /* .customSwitch {
   float: right;
 } */
+
+.saveVis {
+  margin-left: auto;
+  margin-right: 0;
+}
