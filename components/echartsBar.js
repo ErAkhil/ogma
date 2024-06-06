@@ -5,6 +5,7 @@ const BarChart = ({ data }) => {
   // Specify chart configuration and data
   // const l = data.map((item) => item.label);
   // const y = data.map((item) => item.value);
+  console.log(data);
 
   const options = {
     // title: {
