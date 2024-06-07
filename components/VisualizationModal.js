@@ -5,7 +5,7 @@ import LayoutGrid from "./LayoutGrid";
 const ShowVisualOptions = ({ onSelect }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState(null);
-  const [responseData, setResponseData] = useState(items);
+  const [responseData, setResponseData] = useState(null);
 
   useEffect(() => {
     const fetchData = async () => {

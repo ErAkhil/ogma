@@ -14,7 +14,7 @@ export default function Templates() {
         <MenuBar></MenuBar>
         <TemplateOption></TemplateOption>
         <LexicalEditor />
-        <PropertyBar />
+        {/* <PropertyBar /> */}
       </Layout>
     </Layout>
   );

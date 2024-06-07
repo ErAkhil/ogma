@@ -592,7 +592,7 @@ export default function ToolbarPlugin({ onSelectState }) {
 
   // Callback function to receive selected values
   const handleOptionSelect = (selectedValues) => {
-    console.log("selectedValues", selectedValues);
+    console.log("selectedValuesjk", selectedValues);
     setSelectedOption(selectedValues);
     onSelectState(selectedValues);
   };

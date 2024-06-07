@@ -19,6 +19,7 @@ import { LinkPlugin } from "@lexical/react/LexicalLinkPlugin";
 import { ListPlugin } from "@lexical/react/LexicalListPlugin";
 import { MarkdownShortcutPlugin } from "@lexical/react/LexicalMarkdownShortcutPlugin";
 import { TRANSFORMERS } from "@lexical/markdown";
+import PropertyBar from "./PropertyBar";
 import NoSSR from "react-no-ssr";
 
 import ListMaxIndentLevelPlugin from "./plugins/ListMaxIndentLevelPlugin";
@@ -100,6 +101,11 @@ export default function LexicalEditor() {
   const [templatesData, setTemplatesData] = useState(null);
   // const { toPDF, targetRef } = usePDF({ filename: "page.pdf" });
 
+  const [xValue, setXValue] = useState(0);
+  const [yValue, setYValue] = useState(0);
+  const [wValue, setWValue] = useState(0);
+  const [hValue, setHValue] = useState(0);
+
   const openNotification = useNotification();
 
   useEffect(() => {
@@ -168,6 +174,13 @@ export default function LexicalEditor() {
     setEditorSate(JSON.stringify(editorState));
   };
 
+  const handleBarClick = (params) => {
+    // Do something with the clicked bar data
+    console.log("Bar clicked:", params.value);
+    setXValue(params.name);
+    setYValue(params.value);
+  };
+
   return (
     <>
       <LexicalComposer initialConfig={editorConfig}>
@@ -200,13 +213,14 @@ export default function LexicalEditor() {
             <MarkdownShortcutPlugin transformers={TRANSFORMERS} />
             {barData && (
               <div>
-                <BarChart data={barData}></BarChart>
+                <BarChart data={barData} onBarClick={handleBarClick}></BarChart>
               </div>
             )}
             <CustomButton text="Save" onClick={handleSave} />
           </div>
         </div>
       </LexicalComposer>
+      <PropertyBar x={xValue} y={yValue} />
     </>
   );
 }

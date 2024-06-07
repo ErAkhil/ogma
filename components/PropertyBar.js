@@ -1,7 +1,6 @@
 import React from "react";
 import { Layout, Tabs, Input, Divider } from "antd";
 const { Sider } = Layout;
-const { TabPane } = Tabs;
 
 const siderStyle = {
   backgroundColor: "#1F1F1F",
@@ -46,62 +45,80 @@ const labelStyle = {
   marginBottom: "4px",
 };
 
-function PropertyBar() {
+const dividerStyle = {
+  color: "white",
+};
+
+const inputContainerStyle = {
+  marginBottom: "16px",
+};
+
+function PropertyBar({ x, y }) {
+  const items = [
+    {
+      key: "1",
+      label: "Format",
+      children: (
+        <div style={contentStyle}>
+          <Divider orientation="left" style={dividerStyle}>
+            Position
+          </Divider>
+          <div style={controlStyle}>
+            <span style={labelStyle}>X</span>
+            <Input style={inputStyle} value={x} />
+            <span style={labelStyle}>Y</span>
+            <Input style={inputStyle} value={y} />
+          </div>
+          <Divider orientation="left" style={dividerStyle}>
+            Size
+          </Divider>
+          <div style={controlStyle}>
+            <span style={labelStyle}>W</span>
+            <Input style={inputStyle} defaultValue="0" />
+            <span style={labelStyle}>H</span>
+            <Input style={inputStyle} defaultValue="0" />
+          </div>
+        </div>
+      ),
+    },
+    {
+      key: "2",
+      label: "Data",
+      children: (
+        <div style={contentStyle}>
+          <div style={inputContainerStyle}>
+            <div style={labelStyle}>Data Sources</div>
+            <Input style={inputStyle} placeholder="Data Sources" />
+          </div>
+          <div style={inputContainerStyle}>
+            <div style={labelStyle}>Data Set</div>
+            <Input style={inputStyle} placeholder="Data Set" />
+          </div>
+          <div style={inputContainerStyle}>
+            <div style={labelStyle}>Series Name</div>
+            <Input style={inputStyle} placeholder="Series Name" />
+          </div>
+          <div style={inputContainerStyle}>
+            <div style={labelStyle}>Classification</div>
+            <Input style={inputStyle} placeholder="Classification" />
+          </div>
+          <div style={inputContainerStyle}>
+            <div style={labelStyle}>Value</div>
+            <Input style={inputStyle} placeholder="Value" />
+          </div>
+          <div style={inputContainerStyle}>
+            <div style={labelStyle}>Summary Method</div>
+            <Input style={inputStyle} placeholder="Summary Method" />
+          </div>
+        </div>
+      ),
+    },
+  ];
+
   return (
     <Sider width="300px" style={siderStyle}>
       <div style={headingStyle}>Property bar</div>
-      <Tabs defaultActiveKey="1" tabBarStyle={tabBarStyle}>
-        <TabPane tab="Format" key="1" style={{ color: "white" }}>
-          <div style={contentStyle}>
-            <Divider orientation="left" style={{ color: "white" }}>
-              Position
-            </Divider>
-            <div style={controlStyle}>
-              <span style={labelStyle}>X</span>
-              <Input style={inputStyle} defaultValue="0" />
-              <span style={labelStyle}>Y</span>
-              <Input style={inputStyle} defaultValue="0" />
-            </div>
-            <Divider orientation="left" style={{ color: "white" }}>
-              Size
-            </Divider>
-            <div style={controlStyle}>
-              <span style={labelStyle}>W</span>
-              <Input style={inputStyle} defaultValue="0" />
-              <span style={labelStyle}>H</span>
-              <Input style={inputStyle} defaultValue="0" />
-            </div>
-          </div>
-        </TabPane>
-        <TabPane tab="data" key="2">
-          <div style={contentStyle}>
-            <div style={{ marginBottom: "16px" }}>
-              <div style={labelStyle}>Data Sources</div>
-              <Input style={inputStyle} placeholder="Data Sources" />
-            </div>
-            <div style={{ marginBottom: "16px" }}>
-              <div style={labelStyle}>Data Set</div>
-              <Input style={inputStyle} placeholder="Data Set" />
-            </div>
-            <div style={{ marginBottom: "16px" }}>
-              <div style={labelStyle}>Series Name</div>
-              <Input style={inputStyle} placeholder="Series Name" />
-            </div>
-            <div style={{ marginBottom: "16px" }}>
-              <div style={labelStyle}>Classification</div>
-              <Input style={inputStyle} placeholder="Classification" />
-            </div>
-            <div style={{ marginBottom: "16px" }}>
-              <div style={labelStyle}>Value</div>
-              <Input style={inputStyle} placeholder="Value" />
-            </div>
-            <div style={{ marginBottom: "16px" }}>
-              <div style={labelStyle}>Summary Method</div>
-              <Input style={inputStyle} placeholder="Summary Method" />
-            </div>
-          </div>
-        </TabPane>
-      </Tabs>
+      <Tabs defaultActiveKey="1" tabBarStyle={tabBarStyle} items={items} />
     </Sider>
   );
 }

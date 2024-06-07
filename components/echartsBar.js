@@ -1,12 +1,20 @@
 import React from "react";
 import ReactEcharts from "echarts-for-react";
 
-const BarChart = ({ data }) => {
+const BarChart = ({ data, onBarClick }) => {
   // Specify chart configuration and data
   // const l = data.map((item) => item.label);
   // const y = data.map((item) => item.value);
   console.log(data);
 
+  const onEvents = {
+    click: (params) => {
+      console.log("hchchch", params, onBarClick);
+      if (onBarClick) {
+        onBarClick(params);
+      }
+    },
+  };
   const options = {
     // title: {
     //   text: "Bar Chart Example",
@@ -41,7 +49,13 @@ const BarChart = ({ data }) => {
     ],
   };
 
-  return <ReactEcharts option={options} style={{ height: "400px" }} />;
+  return (
+    <ReactEcharts
+      option={options}
+      onEvents={onEvents}
+      style={{ height: "400px" }}
+    />
+  );
 };
 
 export default BarChart;
