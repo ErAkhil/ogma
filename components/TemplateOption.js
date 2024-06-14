@@ -1,19 +1,30 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import { Layout, Menu, Input } from "antd";
 import { FileAddOutlined } from "@ant-design/icons";
+import { TemplatesContext } from "./TemplatesContext";
 
 const { Sider } = Layout;
 const { Search } = Input;
 
 function TemplateOption() {
-  const [items, setItems] = useState([
-    { key: "1", label: "Report 1" },
-    { key: "2", label: "Report 2" },
-    { key: "3", label: "Report 3" },
-    { key: "4", label: "Report 4" },
-  ]);
+  const {
+    selectedTemplate,
+    templatesData,
+    saveTemplate,
+    selectTemplate,
+    setSelectedTemplate,
+  } = useContext(TemplatesContext);
+  const [items, setItems] = useState([]);
   const [newReport, setNewReport] = useState("");
   const [inputVisible, setInputVisible] = useState(false);
+
+  useEffect(() => {
+    const initialItems = templatesData.map((template, index) => ({
+      key: String(index + 1),
+      label: template.template_name,
+    }));
+    setItems(initialItems);
+  }, [templatesData]);
 
   const onSearch = (value, _e, info) => {
     console.log(info?.source, value);
@@ -27,13 +38,37 @@ function TemplateOption() {
     setInputVisible(true);
   };
 
-  const handleAddReport = (e) => {
+  const handleAddReport = async (e) => {
     if (e.key === "Enter" && newReport) {
-      const newKey = String(items.length + 1);
-      setItems([{ key: newKey, label: newReport }, ...items]);
+      const newItem = { key: String(items.length + 1), label: newReport };
+      setItems([newItem, ...items]);
       setNewReport("");
       setInputVisible(false);
+
+      const newTemplate = {
+        id: null,
+        template_name: newReport,
+        template_data: {},
+      };
+
+      try {
+        await saveTemplate(newTemplate);
+      } catch (error) {
+        console.error("Error saving new report:", error);
+      }
     }
+  };
+
+  // const handleMenuClick = (e) => {
+  //   selectTemplate(e.key);
+  // };
+
+  const handleMenuClick = (e) => {
+    const template = templatesData.find((t) => t.id == e.key);
+    selectTemplate(template);
+    setSelectedTemplate(template);
+    console.log(template, e.key, templatesData, selectedTemplate);
+    return template;
   };
 
   return (
@@ -72,6 +107,7 @@ function TemplateOption() {
         mode="inline"
         defaultSelectedKeys={["1"]}
         items={items}
+        onClick={handleMenuClick}
       />
     </Sider>
   );

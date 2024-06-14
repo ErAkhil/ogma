@@ -9,7 +9,6 @@ const BarChart = ({ data, onBarClick }) => {
 
   const onEvents = {
     click: (params) => {
-      console.log("hchchch", params, onBarClick);
       if (onBarClick) {
         onBarClick(params);
       }

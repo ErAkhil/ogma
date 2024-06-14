@@ -69,7 +69,7 @@ const ShowVisualOptions = ({ onSelect }) => {
       >
         <div
           style={{
-            width: 1500,
+            width: 750,
           }}
         >
           {/* <LayoutGrid /> */}
