@@ -30,6 +30,7 @@ import BarChart from "../components/echartsBar";
 import CustomButton from "./Button";
 // import { usePDF } from "react-to-pdf";
 import { useNotification } from "./NotificationContext";
+import generatePDF, { Resolution, Margin } from "react-to-pdf";
 
 function Placeholder() {
   return (
@@ -168,6 +169,47 @@ export default function LexicalEditor() {
     setEditorSate(JSON.stringify(editorState));
   };
 
+  const handleDownloadPdf = () => {
+    const options = {
+      filename: "template.pdf",
+      method: "save",
+      // default is Resolution.MEDIUM = 3, which should be enough, higher values
+      // increases the image quality but also the size of the PDF, so be careful
+      // using values higher than 10 when having multiple pages generated, it
+      // might cause the page to crash or hang.
+      resolution: Resolution.HIGH,
+      page: {
+        // margin is in MM, default is Margin.NONE = 0
+        margin: Margin.SMALL,
+        // default is 'A4'
+        format: "letter",
+        // default is 'portrait'
+        orientation: "landscape",
+      },
+      canvas: {
+        // default is 'image/jpeg' for better size performance
+        mimeType: "image/png",
+        qualityRatio: 1,
+      },
+      // Customize any value passed to the jsPDF instance and html2canvas
+      // function. You probably will not need this and things can break,
+      // so use with caution.
+      overrides: {
+        // see https://artskydj.github.io/jsPDF/docs/jsPDF.html for more options
+        pdf: {
+          compress: true,
+        },
+        // see https://html2canvas.hertzen.com/configuration for more options
+        canvas: {
+          useCORS: true,
+        },
+      },
+    };
+
+    const getTargetElement = () => document.getElementById("lexical-editor");
+    generatePDF(getTargetElement, options);
+  };
+
   return (
     <>
       <LexicalComposer initialConfig={editorConfig}>
@@ -175,8 +217,12 @@ export default function LexicalEditor() {
           <NoSSR>
             <ToolbarPlugin onSelectState={handleChildStateChange} />
           </NoSSR>
-          {/* <button onClick={() => toPDF()}>Download PDF</button> */}
-          <div className={styles["editor-inner"]}>
+          <button onClick={handleDownloadPdf}>Download PDF</button>
+          <div
+            id="lexical-editor"
+            className={styles["editor-inner"]}
+            // ref={targetRef}
+          >
             <RichTextPlugin
               contentEditable={
                 <ContentEditable
@@ -203,8 +249,8 @@ export default function LexicalEditor() {
                 <BarChart data={barData}></BarChart>
               </div>
             )}
-            <CustomButton text="Save" onClick={handleSave} />
           </div>
+          <CustomButton text="Save" onClick={handleSave} />
         </div>
       </LexicalComposer>
     </>
