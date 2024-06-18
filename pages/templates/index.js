@@ -1,33 +1,40 @@
 import { useContext } from "react";
-
 import { Layout } from "antd";
 import Headers from "../../components/Header";
 import MenuBar from "../../components/Menu";
-// import CreateTemplate from "../../components/template";
 import LexicalEditor from "../../components/Lexical";
 import TemplateOption from "../../components/TemplateOption";
-import PropertyBar from "../../components/PropertyBar";
-import React, { useState } from "react";
 import { TemplatesContext } from "./../../components/TemplatesContext";
 
+const { Header, Content, Sider } = Layout;
+
 export default function Templates() {
-  // const [selectedTemplate, setSelectedTemplate] = useState(null);
-  const {
-    selectedTemplate,
-    templatesData,
-    saveTemplate,
-    selectTemplate,
-    setSelectedTemplate,
-  } = useContext(TemplatesContext);
+  const { selectedTemplate } = useContext(TemplatesContext);
+
   return (
-    <Layout>
-      <Headers />
-      <Layout style={{ background: "#121416" }}>
+    <Layout style={{ minHeight: "100vh" }}>
+      <Sider width={200} style={{ background: "#121416", minHeight: "100vh" }}>
         <MenuBar />
-        <TemplateOption />
-        {/* {console.log(setSelectedTemplate, selectedTemplate)} */}
-        {selectedTemplate && <LexicalEditor />}
-        {/* <PropertyBar /> */}
+      </Sider>
+      <Layout style={{ background: "#121416" }}>
+        <Header style={{ background: "#fff", padding: 0, width: "100vw" }}>
+          <Headers />
+        </Header>
+        <Layout>
+          <Content>
+            <div
+              style={{
+                display: "flex",
+                padding: 24,
+                background: "#121416",
+                height: "118vh",
+              }}
+            >
+              <TemplateOption />
+              {selectedTemplate && <LexicalEditor />}
+            </div>
+          </Content>
+        </Layout>
       </Layout>
     </Layout>
   );
