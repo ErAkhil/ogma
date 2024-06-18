@@ -20,7 +20,6 @@ import { ListPlugin } from "@lexical/react/LexicalListPlugin";
 import { MarkdownShortcutPlugin } from "@lexical/react/LexicalMarkdownShortcutPlugin";
 import { TRANSFORMERS } from "@lexical/markdown";
 import NoSSR from "react-no-ssr";
-
 import ListMaxIndentLevelPlugin from "./plugins/ListMaxIndentLevelPlugin";
 import CodeHighlightPlugin from "./plugins/CodeHighlightPlugin";
 import AutoLinkPlugin from "./plugins/AutoLinkPlugin";
@@ -31,39 +30,15 @@ import CustomButton from "./Button";
 // import { usePDF } from "react-to-pdf";
 import { useNotification } from "./NotificationContext";
 import generatePDF, { Resolution, Margin } from "react-to-pdf";
+import ChartPlugin from "./plugins/ChartPlugin";
+import { ChartNode } from "./plugins/ChartNode";
+import ChartNodeView from "./plugins/ChartNodeRender";
 
 function Placeholder() {
   return (
     <div className={styles["editor-placeholder"]}>Enter some rich text...</div>
   );
 }
-
-// const editorConfig = {
-//   // editorState:
-//   //   '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"jkdadjkdsk ","type":"text","version":1}],"direction":"ltr","format":"center","indent":0,"type":"paragraph","version":1,"textFormat":0}],"direction":"ltr","format":"","indent":0,"type":"root","version":1}}',
-
-//   // The editor theme
-//   theme: ExampleTheme,
-//   // Handling of errors during update
-//   onError(error) {
-//     throw error;
-//   },
-
-//   // Any custom nodes go here
-//   nodes: [
-//     HeadingNode,
-//     ListNode,
-//     ListItemNode,
-//     QuoteNode,
-//     CodeNode,
-//     CodeHighlightNode,
-//     TableNode,
-//     TableCellNode,
-//     TableRowNode,
-//     AutoLinkNode,
-//     LinkNode,
-//   ],
-// };
 
 export default function LexicalEditor() {
   const lexicalEditorConfig = {
@@ -90,6 +65,11 @@ export default function LexicalEditor() {
       TableRowNode,
       AutoLinkNode,
       LinkNode,
+      // CustomHtmlNode,
+      ChartNode,
+      {
+        view: ChartNodeView,
+      },
     ],
   };
 
@@ -233,7 +213,7 @@ export default function LexicalEditor() {
               placeholder={<Placeholder />}
               ErrorBoundary={LexicalErrorBoundary}
             />
-            {/* <LexicalOnChangePlugin onChange={handleChange} /> */}
+            <ChartPlugin />
             <OnChangePlugin onChange={handleChange} />
             <HistoryPlugin />
             {/* <TreeViewPlugin /> */}

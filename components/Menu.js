@@ -52,8 +52,8 @@ export default function MenuBar() {
       <Menu
         theme="dark"
         mode="inline"
-        // defaultSelectedKeys={selectedOption}
-        selectedKeys={selectedOption}
+        defaultSelectedKeys={["1"]}
+        // selectedKeys={selectedOption}
         style={{
           height: "100%",
           borderRight: 0,
