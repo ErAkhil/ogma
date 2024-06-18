@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Layout, Menu, Avatar } from "antd";
 import {
   DashboardOutlined,
@@ -8,7 +8,7 @@ import {
   MenuFoldOutlined,
   SearchOutlined,
 } from "@ant-design/icons";
-import { useRouter } from "next/navigation";
+import { useRouter } from "next/router";
 
 const { Sider } = Layout;
 
@@ -19,6 +19,14 @@ const MenuBar = () => {
   const [selectedOption, setSelectedOption] = useState(null);
   const [collapsed, setCollapsed] = useState(false);
   const router = useRouter();
+
+  useEffect(() => {
+    const currentRoute = router.pathname;
+    const index = routes.findIndex((route) => route === currentRoute);
+    if (index !== -1) {
+      setSelectedOption(type[index]);
+    }
+  }, [router.pathname]);
 
   const items = [SearchOutlined, DashboardOutlined, FormOutlined].map(
     (icon, index) => ({
@@ -63,9 +71,14 @@ const MenuBar = () => {
           height: "100vh",
           borderRight: 0,
         }}
-        items={items}
         onClick={handleClick}
-      />
+      >
+        {items.map((item) => (
+          <Menu.Item key={item.key} icon={item.icon}>
+            {item.label}
+          </Menu.Item>
+        ))}
+      </Menu>
     </Sider>
   );
 };

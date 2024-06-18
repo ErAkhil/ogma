@@ -1,15 +1,13 @@
-import { useContext } from "react";
-
 import { Layout } from "antd";
 import Headers from "../../components/Header";
 import MenuBar from "../../components/Menu";
 import Homepage from "../../components/Homepage";
-import React, { useState } from "react";
+import React from "react";
 
-export default function Templates() {
+export default function QueryEditor() {
   return (
     <Layout>
-      <MenuBar />
+      <MenuBar selectedOption="Query Editor" />
       <Layout style={{ background: "#121416" }}>
         <Headers />
         <Homepage />

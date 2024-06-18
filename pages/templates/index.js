@@ -14,7 +14,7 @@ export default function Templates() {
   return (
     <Layout style={{ minHeight: "100vh" }}>
       <Sider width={200} style={{ background: "#121416", minHeight: "100vh" }}>
-        <MenuBar />
+        <MenuBar selectedOption="Template" />
       </Sider>
       <Layout style={{ background: "#121416" }}>
         <Header style={{ background: "#fff", padding: 0, width: "100vw" }}>
