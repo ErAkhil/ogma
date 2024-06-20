@@ -46,7 +46,6 @@ const QueryData = ({ columns, responseData, queryId }) => {
   //     type: "bar",
   //     barData: barData,
   //   };
-  //   console.log("bar data", barData);
 
   //   setData(dataFormat);
   // }, []);

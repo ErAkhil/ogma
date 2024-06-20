@@ -17,7 +17,6 @@ const ShowVisualOptions = ({ onSelect }) => {
         }
 
         const jsonData = await response.json();
-        console.log(jsonData);
 
         setResponseData(jsonData);
       } catch (error) {

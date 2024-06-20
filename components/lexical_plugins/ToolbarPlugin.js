@@ -321,7 +321,6 @@ function BlockOptionsDropdownList({
   setShowBlockOptionsDropDown,
 }) {
   const dropDownRef = useRef(null);
-  console.log("editor", editor);
   useEffect(() => {
     const toolbar = toolbarRef.current;
     const dropDown = dropDownRef.current;
@@ -480,7 +479,6 @@ function BlockOptionsDropdownList({
 function FontFamilyDropdown({ editor, toolbarRef }) {
   const [showFontFamilyDropdown, setShowFontFamilyDropdown] = useState(false);
   const dropDownRef = useRef(null);
-  console.log("editor", editor);
 
   useEffect(() => {
     const toolbar = toolbarRef.current;
@@ -514,13 +512,11 @@ function FontFamilyDropdown({ editor, toolbarRef }) {
   }, [dropDownRef, setShowFontFamilyDropdown, toolbarRef]);
 
   const applyFontFamily = (fontFamily) => {
-    console.log("edd", editor);
     // const { selection } = editor;
     // const selection = $getSelection();
 
     editor.update(() => {
       const selection = $getSelection();
-      console.log("Selection", selection);
 
       setFontFamily(
         $getSelectionStyleValueForProperty(selection, "font-family", "Arial")
@@ -592,7 +588,6 @@ export default function ToolbarPlugin({ onSelectState }) {
 
   // Callback function to receive selected values
   const handleOptionSelect = (selectedValues) => {
-    console.log("selectedValues", selectedValues);
     setSelectedOption(selectedValues);
     onSelectState(selectedValues);
   };

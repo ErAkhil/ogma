@@ -17,9 +17,7 @@ export default function Templates() {
       <Headers></Headers>
       <Layout style={{ background: "#121416" }}>
         <MenuBar></MenuBar>
-        {/* <NoSSR> */}
         <LexicalEditor />
-        {/* </NoSSR> */}
       </Layout>
     </Layout>
   );

@@ -8,8 +8,8 @@ import { ContentEditable } from "@lexical/react/LexicalContentEditable";
 import { HistoryPlugin } from "@lexical/react/LexicalHistoryPlugin";
 import { AutoFocusPlugin } from "@lexical/react/LexicalAutoFocusPlugin";
 import LexicalErrorBoundary from "@lexical/react/LexicalErrorBoundary";
-import TreeViewPlugin from "./plugins/TreeViewPlugin";
-import ToolbarPlugin from "./plugins/ToolbarPlugin";
+import TreeViewPlugin from "./lexical_plugins/TreeViewPlugin";
+import ToolbarPlugin from "./lexical_plugins/ToolbarPlugin";
 import { HeadingNode, QuoteNode } from "@lexical/rich-text";
 import { TableCellNode, TableNode, TableRowNode } from "@lexical/table";
 import { ListItemNode, ListNode } from "@lexical/list";
@@ -20,19 +20,17 @@ import { ListPlugin } from "@lexical/react/LexicalListPlugin";
 import { MarkdownShortcutPlugin } from "@lexical/react/LexicalMarkdownShortcutPlugin";
 import { TRANSFORMERS } from "@lexical/markdown";
 import NoSSR from "react-no-ssr";
-import ListMaxIndentLevelPlugin from "./plugins/ListMaxIndentLevelPlugin";
-import CodeHighlightPlugin from "./plugins/CodeHighlightPlugin";
-import AutoLinkPlugin from "./plugins/AutoLinkPlugin";
+import ListMaxIndentLevelPlugin from "./lexical_plugins/ListMaxIndentLevelPlugin";
+import CodeHighlightPlugin from "./lexical_plugins/CodeHighlightPlugin";
+import AutoLinkPlugin from "./lexical_plugins/AutoLinkPlugin";
 import styles from "../styles/Lexical.module.css";
-// import { LexicalAutoEmbedPlugin } from "@lexical/react/LexicalAutoEmbedPlugin";
 import BarChart from "../components/echartsBar";
 import CustomButton from "./Button";
 // import { usePDF } from "react-to-pdf";
 import { useNotification } from "./NotificationContext";
 import generatePDF, { Resolution, Margin } from "react-to-pdf";
-import ChartPlugin from "./plugins/ChartPlugin";
-import { ChartNode } from "./plugins/ChartNode";
-import ChartNodeView from "./plugins/ChartNodeRender";
+import ChartPlugin from "./lexical_plugins/ChartPlugin";
+import { ChartNode } from "./lexical_nodes/ChartNode";
 
 function Placeholder() {
   return (
@@ -65,11 +63,7 @@ export default function LexicalEditor() {
       TableRowNode,
       AutoLinkNode,
       LinkNode,
-      // CustomHtmlNode,
       ChartNode,
-      {
-        view: ChartNodeView,
-      },
     ],
   };
 
@@ -113,7 +107,7 @@ export default function LexicalEditor() {
       template_name: templateName,
       template_data: {
         content: lexicalEditorState,
-        vis_data: barData,
+        // vis_data: barData,
       },
     };
     try {
@@ -197,7 +191,6 @@ export default function LexicalEditor() {
           <NoSSR>
             <ToolbarPlugin onSelectState={handleChildStateChange} />
           </NoSSR>
-          <button onClick={handleDownloadPdf}>Download PDF</button>
           <div
             id="lexical-editor"
             className={styles["editor-inner"]}
@@ -213,7 +206,7 @@ export default function LexicalEditor() {
               placeholder={<Placeholder />}
               ErrorBoundary={LexicalErrorBoundary}
             />
-            <ChartPlugin />
+            {barData && <ChartPlugin chartData={barData} />}
             <OnChangePlugin onChange={handleChange} />
             <HistoryPlugin />
             {/* <TreeViewPlugin /> */}
@@ -224,13 +217,21 @@ export default function LexicalEditor() {
             <AutoLinkPlugin />
             <ListMaxIndentLevelPlugin maxDepth={7} />
             <MarkdownShortcutPlugin transformers={TRANSFORMERS} />
-            {barData && (
+            {/* {barData && (
               <div>
                 <BarChart data={barData}></BarChart>
               </div>
-            )}
+            )} */}
           </div>
-          <CustomButton text="Save" onClick={handleSave} />
+          <div style={{ display: "flex" }}>
+            <CustomButton text="Save Template" onClick={handleSave} />
+            <div style={{ marginLeft: "1vh" }}>
+              <CustomButton
+                text="Download Template"
+                onClick={handleDownloadPdf}
+              />
+            </div>
+          </div>
         </div>
       </LexicalComposer>
     </>

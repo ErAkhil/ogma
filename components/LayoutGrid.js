@@ -97,7 +97,6 @@ const LayoutGrid = () => {
   const [theme, setTheme] = useState("dark");
   const [current, setCurrent] = useState("1");
   const onClick = (e) => {
-    console.log("click ", e);
     setCurrent(e.key);
   };
   return (

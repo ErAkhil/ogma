@@ -35,10 +35,8 @@ export default function MenuBar() {
   );
 
   function handleClick(e) {
-    console.log("e", e.key);
     const selectedOption = [...selectedOption];
     selectedOption[0] = e.key;
-    console.log("selectedOption", selectedOption);
 
     setSelectedOption(selectedOption);
 

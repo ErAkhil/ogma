@@ -1,12 +1,8 @@
-"use client";
-import {
-  createCommand,
-  LexicalNode,
-  $applyNodeReplacement,
-  $isNodeSelection,
-} from "lexical";
+import { createCommand, LexicalNode, $applyNodeReplacement } from "lexical";
+import { DecoratorBlockNode } from "@lexical/react/LexicalDecoratorBlockNode";
+import BarChart from "../echartsBar";
 
-export class ChartNode extends LexicalNode {
+export class ChartNode extends DecoratorBlockNode {
   static getType() {
     return "chart";
   }
@@ -48,6 +44,10 @@ export class ChartNode extends LexicalNode {
 
   getData() {
     return this.__data;
+  }
+
+  decorate() {
+    return <BarChart data={this.__data}></BarChart>;
   }
 }
 
