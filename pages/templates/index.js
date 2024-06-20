@@ -12,25 +12,21 @@ export default function Templates() {
   const { selectedTemplate } = useContext(TemplatesContext);
 
   return (
-    <Layout style={{ minHeight: "100vh" }}>
-      <Sider width={200} style={{ background: "#121416", minHeight: "100vh" }}>
-        <MenuBar selectedOption="Template" />
-      </Sider>
+    <Layout>
+      <MenuBar selectedOption="Template" />
       <Layout style={{ background: "#121416" }}>
-        <Header style={{ background: "#fff", padding: 0, width: "100vw" }}>
-          <Headers />
-        </Header>
+        <Headers title="Template" />
         <Layout>
           <Content>
             <div
               style={{
                 display: "flex",
-                padding: 24,
+                padding: 10,
                 background: "#121416",
-                height: "118vh",
+                height: "100%",
               }}
             >
-              <TemplateOption />
+              <TemplateOption style={{ widh: "200px" }} />
               {selectedTemplate && <LexicalEditor />}
             </div>
           </Content>

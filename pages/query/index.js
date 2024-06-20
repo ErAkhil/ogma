@@ -9,7 +9,7 @@ export default function QueryEditor() {
     <Layout>
       <MenuBar selectedOption="Query Editor" />
       <Layout style={{ background: "#121416" }}>
-        <Headers />
+        <Headers title="Query Editor" />
         <Homepage />
       </Layout>
     </Layout>

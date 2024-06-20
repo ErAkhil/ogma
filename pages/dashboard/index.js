@@ -22,7 +22,7 @@ export default function Dashboard() {
     <Layout>
       <MenuBar selectedOption="Dashboard" />
       <Layout style={{ background: "#121416" }}>
-        <Headers />
+        <Headers title="Dashboard" />
         <div style={{ color: "white" }}>
           <h2>Dashboard</h2>
         </div>

@@ -32,6 +32,7 @@ import CustomButton from "./Button";
 // import { usePDF } from "react-to-pdf";
 import { useNotification } from "./NotificationContext";
 import { TemplatesContext } from "./TemplatesContext";
+import ChartDash from "./PBar/ChartDash";
 
 function Placeholder() {
   return (
@@ -198,6 +199,7 @@ export default function LexicalEditor() {
             {barData && (
               <div>
                 <BarChart data={barData} onBarClick={handleBarClick}></BarChart>
+                {/* <ChartDash /> */}
               </div>
             )}
             <CustomButton text="Save" onClick={handleSave} />

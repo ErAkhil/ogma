@@ -89,6 +89,7 @@ function TemplateOption() {
         onSearch={onSearch}
         style={{
           margin: "10px",
+          padding: "2px",
           color: "white",
           backgroundColor: "black",
         }}

@@ -17,7 +17,7 @@ const routes = ["/query", "/dashboard", "/templates"];
 
 const MenuBar = () => {
   const [selectedOption, setSelectedOption] = useState(null);
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(true);
   const router = useRouter();
 
   useEffect(() => {
