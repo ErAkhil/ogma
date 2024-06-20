@@ -62,13 +62,25 @@ const ShowVisualOptions = ({ onSelect }) => {
         open={isModalOpen}
         onOk={handleOk}
         onCancel={handleCancel}
+        width={800}
+        // theme="dark"
+        // footer={null}
       >
         <div
-        // style={{
-        //   width: 1500,
-        // }}
+          style={{
+            width: 750,
+          }}
         >
           {/* <LayoutGrid /> */}
+          {/* <Button
+            type="primary"
+            onClick={toggleCollapsed}
+            style={{
+              marginBottom: 16,
+            }}
+          >
+            {collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+          </Button> */}
           <Menu
             defaultSelectedKeys={["1"]}
             defaultOpenKeys={["sub1"]}

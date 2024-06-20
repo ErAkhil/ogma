@@ -8,6 +8,8 @@ const { Header, Content, Sider } = Layout;
 import Headers from "./Header";
 import MenuBar from "../components/Menu";
 import { useNotification } from "./NotificationContext";
+import { PoweroffOutlined } from "@ant-design/icons";
+import { Button, Flex } from "antd";
 
 const App = () => {
   const [sqlQuery, setQuery] = useState("");
@@ -17,24 +19,21 @@ const App = () => {
     queryTitle: "Untitled",
     sqlQuery: "",
   });
+  const [loadingSave, setLoadingSave] = useState(false);
+  const [loadingExecute, setLoadingExecute] = useState(false);
 
   const openNotification = useNotification();
-
-  // const {
-  //   token: { colorBgContainer, borderRadiusLG },
-  // } = theme.useToken();
 
   const colorBgContainer = "#121416";
   const borderRadiusLG = "10px";
 
   const handleQueryChange = (e) => {
-    // setQuery(e.target.value);
-
     const updatedQueryData = { ...queryData, sqlQuery: e.target.value };
     setQueryData(updatedQueryData);
   };
 
   async function handleExecute() {
+    setLoadingExecute(true);
     try {
       const response = await fetch("http://localhost:8000/executeQuery", {
         method: "POST",
@@ -53,10 +52,13 @@ const App = () => {
       setResponseData(jsonData);
     } catch (error) {
       console.error("Error fetching data:", error);
+    } finally {
+      setLoadingExecute(false);
     }
   }
 
   async function handleSave() {
+    setLoadingSave(true);
     try {
       const response = await fetch("http://localhost:8000/saveQuery", {
         method: "POST",
@@ -74,9 +76,10 @@ const App = () => {
       const updatedJsonData = { ...queryData, id: jsonData.id };
       setQueryData(updatedJsonData);
       openNotification("topRight", "Saved", "Your SQL query has been saved.");
-      // showNotify("topRight");
     } catch (error) {
       console.error("Error fetching data:", error);
+    } finally {
+      setLoadingSave(false);
     }
   }
 
@@ -88,13 +91,11 @@ const App = () => {
       }))
     : [];
 
+  const areButtonsDisabled = queryData.sqlQuery.length === 0;
+
   return (
     <Layout>
-      <Headers></Headers>
       <Layout>
-        <Sider width={200}>
-          <MenuBar></MenuBar>
-        </Sider>
         <Layout
           style={{
             padding: "0 24px 24px",
@@ -118,14 +119,22 @@ const App = () => {
             <div
               style={{ display: "flex", justifyContent: "end", padding: 10 }}
             >
-              {/* <CustomButton text="Save"></CustomButton> */}
               <div style={{ paddingLeft: 10 }}>
-                <CustomButton text="Save" onClick={handleSave}></CustomButton>
+                <CustomButton
+                  text="Save"
+                  onClick={handleSave}
+                  disabled={areButtonsDisabled}
+                  loading={loadingSave}
+                  style={{ color: areButtonsDisabled ? "white" : undefined }}
+                ></CustomButton>
               </div>
               <div style={{ paddingLeft: 10 }}>
                 <CustomButton
                   text="Execute"
                   onClick={handleExecute}
+                  disabled={areButtonsDisabled}
+                  loading={loadingExecute}
+                  style={{ color: areButtonsDisabled ? "white" : undefined }}
                 ></CustomButton>
               </div>
             </div>
@@ -141,7 +150,6 @@ const App = () => {
           </Content>
         </Layout>
       </Layout>
-      {/* {queryData && showNotify("topRight")} */}
     </Layout>
   );
 };

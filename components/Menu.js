@@ -1,64 +1,86 @@
-import React, { useState } from "react";
-import { Layout, Menu } from "antd";
+import React, { useState, useEffect } from "react";
+import { Layout, Menu, Avatar } from "antd";
 import {
-  LaptopOutlined,
-  NotificationOutlined,
+  DashboardOutlined,
+  FormOutlined,
   UserOutlined,
+  MenuUnfoldOutlined,
+  MenuFoldOutlined,
+  SearchOutlined,
 } from "@ant-design/icons";
-const { Sider } = Layout;
-import { redirect } from "next/navigation";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter } from "next/router";
 
-export default function MenuBar() {
-  const [selectedOption, setSelectedOption] = useState(["Query Editor"]);
-  const type = ["Query Editor", "Dashboard", "Template"];
-  const routes = ["/", "/", "/templates"];
+const { Sider } = Layout;
+
+const type = ["Query Editor", "Dashboard", "Template"];
+const routes = ["/query", "/dashboard", "/templates"];
+
+const MenuBar = () => {
+  const [selectedOption, setSelectedOption] = useState(null);
+  const [collapsed, setCollapsed] = useState(true);
   const router = useRouter();
 
-  // const items1 = ["1", "2", "3"].map((key) => ({
-  //   key,
-  //   label: `nav ${key}`,
-  // }));
-
-  const items = [UserOutlined, LaptopOutlined, NotificationOutlined].map(
-    (icon, index) => {
-      const key = String(index + 1);
-      return {
-        // key: `sub${key}`,
-        key: type[key - 1],
-        // label: type[key - 1],
-        label: <Link href={routes[key - 1]}>{type[key - 1]}</Link>,
-        icon: React.createElement(icon),
-      };
+  useEffect(() => {
+    const currentRoute = router.pathname;
+    const index = routes.findIndex((route) => route === currentRoute);
+    if (index !== -1) {
+      setSelectedOption(type[index]);
     }
+  }, [router.pathname]);
+
+  const items = [SearchOutlined, DashboardOutlined, FormOutlined].map(
+    (icon, index) => ({
+      key: type[index],
+      label: type[index],
+      icon: React.createElement(icon),
+    })
   );
 
-  function handleClick(e) {
-    const selectedOption = [...selectedOption];
-    selectedOption[0] = e.key;
+  const handleClick = (e) => {
+    setSelectedOption(e.key);
+    router.push(routes[type.indexOf(e.key)]);
+  };
 
-    setSelectedOption(selectedOption);
-
-    // if (e.key === "Template") {
-    //   router.push("/templates");
-    // }
-  }
+  const toggleCollapse = () => {
+    setCollapsed(!collapsed);
+  };
 
   return (
-    <Sider width={200}>
+    <Sider
+      width={200}
+      collapsible
+      collapsed={collapsed}
+      onCollapse={toggleCollapse}
+      trigger={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+    >
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          padding: "16px 0",
+        }}
+      >
+        <Avatar size={80} icon={<UserOutlined />} />
+      </div>
       <Menu
         theme="dark"
         mode="inline"
-        defaultSelectedKeys={["1"]}
-        // selectedKeys={selectedOption}
+        selectedKeys={[selectedOption]}
         style={{
-          height: "100%",
+          height: "100vh",
           borderRight: 0,
         }}
-        items={items}
         onClick={handleClick}
-      />
+      >
+        {items.map((item) => (
+          <Menu.Item key={item.key} icon={item.icon}>
+            {item.label}
+          </Menu.Item>
+        ))}
+      </Menu>
     </Sider>
   );
-}
+};
+
+export default MenuBar;
