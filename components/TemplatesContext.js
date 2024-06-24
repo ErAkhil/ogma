@@ -37,7 +37,6 @@ export const TemplatesProvider = ({ children }) => {
       }
       const jsonData = await response.json();
       setTemplatesData((prevData) => [...prevData, jsonData]);
-      console.log(jsonData);
       return jsonData;
     } catch (error) {
       console.error("Error saving data:", error);
@@ -46,7 +45,6 @@ export const TemplatesProvider = ({ children }) => {
   };
 
   const selectTemplate = (templateId) => {
-    console.timeLog(templateId, "hj");
     const template = templatesData.find((t) => t.id == templateId.id);
     setSelectedTemplate(template);
   };

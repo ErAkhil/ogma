@@ -20,7 +20,8 @@ function TemplateOption() {
 
   useEffect(() => {
     const initialItems = templatesData.map((template, index) => ({
-      key: String(index + 1),
+      // key: String(index + 1),
+      key: template.id,
       label: template.template_name,
     }));
     setItems(initialItems);
@@ -64,10 +65,9 @@ function TemplateOption() {
   // };
 
   const handleMenuClick = (e) => {
-    const template = templatesData.find((t) => t.id == e.key);
+    const template = templatesData.find((t) => t.id.toString() == e.key);
     selectTemplate(template);
     setSelectedTemplate(template);
-    console.log(template, e.key, templatesData, selectedTemplate);
     return template;
   };
 

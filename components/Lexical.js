@@ -31,6 +31,7 @@ import ChartDash from "./PBar/ChartDash";
 import ChartPlugin from "./lexical_plugins/ChartPlugin";
 import { ChartNode } from "./lexical_nodes/ChartNode";
 import { saveAs } from "file-saver";
+import UpdateTemplatePlugin from "./lexical_plugins/UpdateTemplatePlugin";
 
 function Placeholder() {
   return (
@@ -73,7 +74,7 @@ export default function LexicalEditor() {
   const [barData, setBarData] = useState(null);
   // const [templatesData, setTemplatesData] = useState(null);
   // const { toPDF, targetRef } = usePDF({ filename: "page.pdf" });
-
+  console.log("editor config", editorConfig);
   const [xValue, setXValue] = useState(0);
   const [yValue, setYValue] = useState(0);
   const [wValue, setWValue] = useState(0);
@@ -102,10 +103,17 @@ export default function LexicalEditor() {
 
   useEffect(() => {
     if (selectedTemplate && selectedTemplate.template_data) {
-      setEditorState(selectedTemplate.template_data.content || "");
+      console.log("content", selectedTemplate.template_data.content);
+
+      setEditorConfig((prevConfig) => ({
+        ...prevConfig,
+        editorState: selectedTemplate.template_data.content,
+      }));
+      // setEditorState(selectedTemplate.template_data.content || "");
       setBarData(selectedTemplate.template_data.vis_data || null);
       setTemplateId(selectedTemplate.id);
       setTemplateName(selectedTemplate.template_name);
+      console.log("editorConfig", editorConfig);
     }
   }, [selectedTemplate]);
 
@@ -188,6 +196,7 @@ export default function LexicalEditor() {
 
   return (
     <>
+      {console.log("123", editorConfig)}
       <LexicalComposer initialConfig={editorConfig}>
         <div className={styles["editor-container"]}>
           <NoSSR>
@@ -214,6 +223,7 @@ export default function LexicalEditor() {
             <AutoLinkPlugin />
             <ListMaxIndentLevelPlugin maxDepth={7} />
             <MarkdownShortcutPlugin transformers={TRANSFORMERS} />
+            <UpdateTemplatePlugin />
             {/* {barData && (
               <div>
                 <BarChart data={barData} onBarClick={handleBarClick}></BarChart>
