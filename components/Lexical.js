@@ -2,13 +2,11 @@ import { useState, useEffect } from "react";
 import ExampleTheme from "./themes/ExampleTheme";
 import { LexicalComposer } from "@lexical/react/LexicalComposer";
 import { RichTextPlugin } from "@lexical/react/LexicalRichTextPlugin";
-// import { LexicalOnChangePlugin } from "@lexical/react/LexicalOnChangePlugin";
 import { OnChangePlugin } from "@lexical/react/LexicalOnChangePlugin";
 import { ContentEditable } from "@lexical/react/LexicalContentEditable";
 import { HistoryPlugin } from "@lexical/react/LexicalHistoryPlugin";
 import { AutoFocusPlugin } from "@lexical/react/LexicalAutoFocusPlugin";
 import LexicalErrorBoundary from "@lexical/react/LexicalErrorBoundary";
-import TreeViewPlugin from "./lexical_plugins/TreeViewPlugin";
 import ToolbarPlugin from "./lexical_plugins/ToolbarPlugin";
 import { HeadingNode, QuoteNode } from "@lexical/rich-text";
 import { TableCellNode, TableNode, TableRowNode } from "@lexical/table";
@@ -26,11 +24,10 @@ import AutoLinkPlugin from "./lexical_plugins/AutoLinkPlugin";
 import styles from "../styles/Lexical.module.css";
 import BarChart from "../components/echartsBar";
 import CustomButton from "./Button";
-// import { usePDF } from "react-to-pdf";
 import { useNotification } from "./NotificationContext";
-import generatePDF, { Resolution, Margin } from "react-to-pdf";
 import ChartPlugin from "./lexical_plugins/ChartPlugin";
 import { ChartNode } from "./lexical_nodes/ChartNode";
+import { saveAs } from "file-saver";
 
 function Placeholder() {
   return (
@@ -69,7 +66,7 @@ export default function LexicalEditor() {
 
   const [editorConfig, setEditorConfig] = useState(lexicalEditorConfig);
   const [lexicalEditorState, setEditorSate] = useState("");
-  const [visId, setVisId] = useState(null);
+  const [templateId, setTemplateId] = useState(null);
   const [templateName, setTemplateName] = useState("Demo Template");
   const [barData, setBarData] = useState(null);
   const [templatesData, setTemplatesData] = useState(null);
@@ -103,7 +100,7 @@ export default function LexicalEditor() {
 
   const handleSave = async () => {
     const reqData = {
-      id: visId,
+      id: templateId,
       template_name: templateName,
       template_data: {
         content: lexicalEditorState,
@@ -125,7 +122,7 @@ export default function LexicalEditor() {
 
       const jsonData = await response.json();
 
-      setVisId(jsonData.id);
+      setTemplateId(jsonData.id);
 
       openNotification(
         "topRight",
@@ -143,45 +140,25 @@ export default function LexicalEditor() {
     setEditorSate(JSON.stringify(editorState));
   };
 
-  const handleDownloadPdf = () => {
-    const options = {
-      filename: "template.pdf",
-      method: "save",
-      // default is Resolution.MEDIUM = 3, which should be enough, higher values
-      // increases the image quality but also the size of the PDF, so be careful
-      // using values higher than 10 when having multiple pages generated, it
-      // might cause the page to crash or hang.
-      resolution: Resolution.HIGH,
-      page: {
-        // margin is in MM, default is Margin.NONE = 0
-        margin: Margin.SMALL,
-        // default is 'A4'
-        format: "letter",
-        // default is 'portrait'
-        orientation: "landscape",
-      },
-      canvas: {
-        // default is 'image/jpeg' for better size performance
-        mimeType: "image/png",
-        qualityRatio: 1,
-      },
-      // Customize any value passed to the jsPDF instance and html2canvas
-      // function. You probably will not need this and things can break,
-      // so use with caution.
-      overrides: {
-        // see https://artskydj.github.io/jsPDF/docs/jsPDF.html for more options
-        pdf: {
-          compress: true,
+  const handleDownloadPdf = async () => {
+    try {
+      const response = await fetch("http://localhost:8000/downloadTemplate", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
         },
-        // see https://html2canvas.hertzen.com/configuration for more options
-        canvas: {
-          useCORS: true,
-        },
-      },
-    };
+        body: JSON.stringify({ template_id: templateId }),
+      });
 
-    const getTargetElement = () => document.getElementById("lexical-editor");
-    generatePDF(getTargetElement, options);
+      // if (!response.ok) {
+      //   throw new Error("Failed to download file");
+      // }
+
+      const blob = await response.blob();
+      saveAs(blob, "template.docx");
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   return (
@@ -191,11 +168,7 @@ export default function LexicalEditor() {
           <NoSSR>
             <ToolbarPlugin onSelectState={handleChildStateChange} />
           </NoSSR>
-          <div
-            id="lexical-editor"
-            className={styles["editor-inner"]}
-            // ref={targetRef}
-          >
+          <div id="lexical-editor" className={styles["editor-inner"]}>
             <RichTextPlugin
               contentEditable={
                 <ContentEditable
@@ -209,7 +182,6 @@ export default function LexicalEditor() {
             {barData && <ChartPlugin chartData={barData} />}
             <OnChangePlugin onChange={handleChange} />
             <HistoryPlugin />
-            {/* <TreeViewPlugin /> */}
             <AutoFocusPlugin />
             <CodeHighlightPlugin />
             <ListPlugin />
