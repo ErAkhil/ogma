@@ -1,10 +1,10 @@
-import Homepage from "../components/Homepage";
+import LandingPage from "../components/LandingPage";
 // import "../styles/global.css";
 
 export default function Home() {
   return (
     <div>
-      <Homepage></Homepage>
+      <LandingPage />
     </div>
   );
 }
