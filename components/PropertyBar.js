@@ -77,7 +77,7 @@ function PropertyBar({ chartData = {}, updateChartData, chartType }) {
     setXAxis(Array.isArray(chartData.xAxis) ? chartData.xAxis.join(",") : "");
     setSeries((chartData.series || []).map((s) => s.data.join(",")).join(";"));
     setToolboxFeature(chartData.toolboxFeature || []);
-  }, [chartData]);
+  }, []);
 
   const handleUpdate = () => {
     updateChartData("title", title);
