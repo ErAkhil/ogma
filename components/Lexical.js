@@ -65,16 +65,19 @@ export default function LexicalEditor() {
       ChartNode,
     ],
   };
+
+  const initialEditorState =
+    '{"root":{"children":[{"children":[],"direction":null,"format":"","indent":0,"type":"paragraph","version":1}],"direction":null,"format":"","indent":0,"type":"root","version":1}}';
+
   const { templatesData, saveTemplate, selectedTemplate, setSelectedTemplate } =
     useContext(TemplatesContext);
   const [editorConfig, setEditorConfig] = useState(lexicalEditorConfig);
-  const [lexicalEditorState, setEditorState] = useState("");
+  const [lexicalEditorState, setEditorState] = useState(initialEditorState);
   const [templateId, setTemplateId] = useState(null);
   const [templateName, setTemplateName] = useState("Demo Template");
   const [barData, setBarData] = useState(null);
   // const [templatesData, setTemplatesData] = useState(null);
   // const { toPDF, targetRef } = usePDF({ filename: "page.pdf" });
-  console.log("editor config", editorConfig);
   const [xValue, setXValue] = useState(0);
   const [yValue, setYValue] = useState(0);
   const [wValue, setWValue] = useState(0);
@@ -102,19 +105,21 @@ export default function LexicalEditor() {
   // }, []);
 
   useEffect(() => {
-    if (selectedTemplate && selectedTemplate.template_data) {
-      console.log("content", selectedTemplate.template_data.content);
-
-      setEditorConfig((prevConfig) => ({
-        ...prevConfig,
-        editorState: selectedTemplate.template_data.content,
-      }));
-      // setEditorState(selectedTemplate.template_data.content || "");
-      setBarData(selectedTemplate.template_data.vis_data || null);
+    if (selectedTemplate) {
       setTemplateId(selectedTemplate.id);
       setTemplateName(selectedTemplate.template_name);
-      console.log("editorConfig", editorConfig);
     }
+
+    // if (selectedTemplate && selectedTemplate.template_data) {
+    //   setEditorConfig((prevConfig) => ({
+    //     ...prevConfig,
+    //     editorState: selectedTemplate.template_data.content,
+    //   }));
+    //   // setEditorState(selectedTemplate.template_data.content || "");
+    //   setBarData(selectedTemplate.template_data.vis_data || null);
+    //   setTemplateId(selectedTemplate.id);
+    //   setTemplateName(selectedTemplate.template_name);
+    // }
   }, [selectedTemplate]);
 
   const handleChildStateChange = (visData) => {
@@ -196,7 +201,7 @@ export default function LexicalEditor() {
 
   return (
     <>
-      {console.log("123", editorConfig)}
+      {console.log("Mounted")}
       <LexicalComposer initialConfig={editorConfig}>
         <div className={styles["editor-container"]}>
           <NoSSR>

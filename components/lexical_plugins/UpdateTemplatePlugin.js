@@ -1,6 +1,7 @@
 import { useEffect, useContext } from "react";
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
 import { TemplatesContext } from "./../TemplatesContext";
+import _ from "lodash";
 
 const UpdateTemplatePlugin = () => {
   const [editor] = useLexicalComposerContext();
@@ -8,27 +9,24 @@ const UpdateTemplatePlugin = () => {
   const { templatesData, saveTemplate, selectedTemplate, setSelectedTemplate } =
     useContext(TemplatesContext);
 
+  function updateLexicalEditorStates(editorState) {
+    const parsedState = editor.parseEditorState(editorState);
+    editor.setEditorState(parsedState);
+  }
+
   useEffect(() => {
-    if (selectedTemplate && selectedTemplate.template_data) {
-      console.log("content", selectedTemplate.template_data.content);
-
-      //   setEditorConfig((prevConfig) => ({
-      //     ...prevConfig,
-      //     editorState: selectedTemplate.template_data.content,
-      //   }));
-
-      const editorState = editor.parseEditorState(
-        selectedTemplate.template_data.content
-      );
-      editor.setEditorState(editorState);
-      // setEditorState(selectedTemplate.template_data.content || "");
-      //   setBarData(selectedTemplate.template_data.vis_data || null);
-      //   setTemplateId(selectedTemplate.id);
-      //   setTemplateName(selectedTemplate.template_name);
+    console.log("selectedTemplate", selectedTemplate);
+    if (selectedTemplate && !_.isEmpty(selectedTemplate.template_data)) {
+      const editorStateJSONString = selectedTemplate.template_data.content;
+      updateLexicalEditorStates(editorStateJSONString);
+    } else {
+      const initialState =
+        '{"root":{"children":[{"children":[],"direction":null,"format":"","indent":0,"type":"paragraph","version":1}],"direction":null,"format":"","indent":0,"type":"root","version":1}}';
+      updateLexicalEditorStates(initialState);
     }
   }, [selectedTemplate]);
 
-  return <div>{/* Your editor code here */}</div>;
+  return;
 };
 
 export default UpdateTemplatePlugin;

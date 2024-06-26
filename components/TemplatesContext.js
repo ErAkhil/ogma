@@ -32,11 +32,14 @@ export const TemplatesProvider = ({ children }) => {
         },
         body: JSON.stringify(template),
       });
+
       if (!response.ok) {
         throw new Error("Network response was not ok");
       }
+
       const jsonData = await response.json();
-      setTemplatesData((prevData) => [...prevData, jsonData]);
+      setSelectedTemplate(jsonData);
+      fetchTemplates();
       return jsonData;
     } catch (error) {
       console.error("Error saving data:", error);
@@ -58,6 +61,7 @@ export const TemplatesProvider = ({ children }) => {
         saveTemplate,
         selectTemplate,
         setSelectedTemplate,
+        setTemplatesData,
       }}
     >
       {children}

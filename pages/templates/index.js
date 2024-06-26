@@ -7,12 +7,6 @@ import TemplateOption from "../../components/TemplateOption";
 import { TemplatesContext } from "./../../components/TemplatesContext";
 
 const { Header, Content, Sider } = Layout;
-import NoSSR from "react-no-ssr";
-import dynamic from "next/dynamic";
-
-// const LexicalEditor = dynamic(() => import("../../components/Lexical"), {
-//   ssr: false,
-// });
 
 export default function Templates() {
   const { selectedTemplate } = useContext(TemplatesContext);
