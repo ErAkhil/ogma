@@ -1,42 +1,9 @@
 import React, { useState } from "react";
 import { Layout, Input, Button, Row, Col, Menu } from "antd";
+import QueryData from "./QueryData";
+import BarChart from "./echartsBar";
 
-const items = [
-  {
-    key: "sub1",
-    label: "Column chart",
-    children: [
-      { key: "1", label: "Clustered ct" },
-      { key: "2", label: "Column chart" },
-    ],
-  },
-  {
-    key: "sub2",
-    label: "Line chart",
-    children: [
-      { key: "5", label: "line 1" },
-      { key: "6", label: "line 2" },
-    ],
-  },
-  {
-    key: "sub3",
-    label: "Pie chart",
-    children: [
-      { key: "7", label: "Pie 1" },
-      { key: "8", label: "Pie 2" },
-    ],
-  },
-  {
-    key: "sub4",
-    label: "Bar chart",
-    children: [
-      { key: "9", label: "Bar 1" },
-      { key: "10", label: "Bar 2" },
-    ],
-  },
-];
-
-const { Header, Footer, Sider, Content } = Layout;
+const { Header, Sider, Content, Footer } = Layout;
 
 const headerStyle = {
   textAlign: "center",
@@ -61,84 +28,117 @@ const siderStyle = {
   padding: 24,
 };
 
+const layoutStyle = {
+  borderRadius: 8,
+  overflow: "hidden",
+  width: "calc(100% - 48px)",
+  maxWidth: "1200px",
+  margin: "24px auto",
+  backgroundColor: "#1a1a1a",
+  boxShadow: "0 2px 8px rgba(0, 0, 0, 0.2)",
+};
+
+const itemStyle = {
+  width: "100%",
+  height: "200px",
+  display: "flex",
+  justifyContent: "center",
+  alignItems: "center",
+  backgroundColor: "#444",
+  borderRadius: "8px",
+  overflow: "hidden",
+  color: "#fff",
+  flexDirection: "column",
+  margin: "8px 0",
+  cursor: "pointer",
+  border: "2px solid transparent",
+};
+
+const selectedItemStyle = {
+  ...itemStyle,
+  borderColor: "#1a73e8",
+};
+
+const chartStyle = {
+  width: "100%",
+  height: "100%",
+};
 const footerStyle = {
   textAlign: "center",
   color: "#fff",
   backgroundColor: "#1a1a1a",
 };
 
-const layoutStyle = {
-  borderRadius: 8,
-  overflow: "hidden",
-  width: "calc(100% - 48px)",
-  maxWidth: "800px",
-  margin: "24px auto",
-  backgroundColor: "#1a1a1a",
-  boxShadow: "0 2px 8px rgba(0, 0, 0, 0.2)",
-};
+const LayoutGrid = ({ responseData, setOption }) => {
+  const [theme] = useState("dark");
+  const [selectedItem, setSelectedItem] = useState(null);
+  const [selectedCategory, setSelectedCategory] = useState("Bar");
 
-const style = {
-  background: "#444",
-  padding: "16px 0",
-  color: "#fff",
-  display: "flex",
-  justifyContent: "center",
-  alignItems: "center",
-  fontSize: "24px",
-};
-
-const LayoutGrid = () => {
-  const [theme, setTheme] = useState("dark");
-  const [current, setCurrent] = useState("1");
-  const [openKeys, setOpenKeys] = useState(["sub1"]);
-  const [selectedContent, setSelectedContent] = useState("Clustered ct");
-
-  const onClick = (e) => {
-    setCurrent(e.key);
-    const selectedItem = items
-      .flatMap((item) => item.children)
-      .find((child) => child.key === e.key);
-    setSelectedContent(selectedItem?.label || "Clustered ct");
+  const onSelectItem = (item) => {
+    setSelectedItem(item);
+    setSelectedCategory(item.type);
+    setOption(item.data);
   };
 
-  const onOpenChange = (keys) => {
-    setOpenKeys(keys.length ? [keys[keys.length - 1]] : []);
+  const handleMenuClick = (e) => {
+    const selected = responseData.find((item) => item.key === e.key);
+    onSelectItem(selected);
   };
 
   const renderContent = () => {
-    const contentItems = Array(9).fill(selectedContent);
-
-    return contentItems.map((content, index) => (
-      <Col key={index} className="gutter-row" span={8}>
-        <div style={style}>
-          {content === "Clustered ct" && (
-            <div>
-              <img src="" alt="Bar Chart" />
-            </div>
-          )}
-          {content === "Column chart" && (
-            <div>
-              <img src="" alt="Column Chart" />
-            </div>
-          )}
-          {/* Add other conditions for different charts here */}
-          {content}
+    if (!selectedItem) {
+      return (
+        <div style={contentStyle}>
+          <h3 style={{ color: "#fff" }}>Select a visualization</h3>
         </div>
-      </Col>
-    ));
+      );
+    }
+
+    return (
+      <Content style={contentStyle}>
+        <QueryData
+          columns={[]} // Add your columns definition here if needed
+          responseData={selectedItem.data}
+          queryId={selectedItem.key}
+          chartType={selectedItem.type}
+        />
+      </Content>
+    );
+  };
+
+  const renderGrid = () => {
+    return responseData
+      .filter((item) => item.type === selectedCategory)
+      .map((item, index) => (
+        <Col key={index} xs={24} sm={12} md={8} lg={6} className="gutter-row">
+          <div
+            style={
+              item.key === selectedItem?.key ? selectedItemStyle : itemStyle
+            }
+            onClick={() => onSelectItem(item)}
+          >
+            <div style={chartStyle}>
+              {item.type === "Bar" && <BarChart data={item.data} />}
+              {/* Add rendering logic for other chart types here */}
+            </div>
+            <div>{item.name}</div>
+          </div>
+        </Col>
+      ));
   };
 
   return (
     <Layout style={layoutStyle}>
       <Sider width="30%" style={siderStyle}>
-        <Row gutter={[16, 16]} align="middle">
+        <Row gutter={[16, 16]} align="middle" style={{ marginBottom: 16 }}>
           <Col span={16}>
             <Input
-              placeholder="chart"
+              placeholder="Search chart"
               style={{
                 color: "#fff",
                 backgroundColor: "#444",
                 borderColor: "#666",
+                width: "100%",
               }}
             />
           </Col>
@@ -157,28 +157,49 @@ const LayoutGrid = () => {
         </Row>
         <Menu
           theme={theme}
-          onClick={onClick}
-          onOpenChange={onOpenChange}
-          openKeys={openKeys}
-          style={{ width: "100%", marginTop: 16 }}
-          selectedKeys={[current]}
           mode="inline"
-          items={items}
-        />
+          onClick={handleMenuClick}
+          selectedKeys={[selectedItem?.key]}
+          defaultOpenKeys={["Bar"]}
+        >
+          <Menu.ItemGroup key="Bar" title="Bar Charts">
+            {responseData
+              .filter((item) => item.type === "Bar")
+              .map((item) => (
+                <Menu.Item key={item.key}>{item.name}</Menu.Item>
+              ))}
+          </Menu.ItemGroup>
+          <Menu.ItemGroup key="Line" title="Line Charts">
+            {responseData
+              .filter((item) => item.type === "Line")
+              .map((item) => (
+                <Menu.Item key={item.key}>{item.name}</Menu.Item>
+              ))}
+          </Menu.ItemGroup>
+          <Menu.ItemGroup key="Pie" title="Pie Charts">
+            {responseData
+              .filter((item) => item.type === "Pie")
+              .map((item) => (
+                <Menu.Item key={item.key}>{item.name}</Menu.Item>
+              ))}
+          </Menu.ItemGroup>
+        </Menu>
       </Sider>
       <Layout>
-        <Header style={headerStyle}>Chart Library</Header>
+        <Header style={headerStyle}>
+          {selectedItem ? selectedItem.name : "Chart Library"}
+        </Header>
         <Content style={contentStyle}>
-          <Row gutter={[16, 16]}>{renderContent()}</Row>
+          <Row gutter={[16, 16]}>{renderGrid()}</Row>
         </Content>
-        <Footer style={footerStyle}>
+        {/* <Footer style={footerStyle}>
           <Button type="text" style={{ color: "#fff" }}>
             Cancel
           </Button>
           <Button type="text" style={{ color: "#fff" }}>
             Sure
           </Button>
-        </Footer>
+        </Footer> */}
       </Layout>
     </Layout>
   );

@@ -43,6 +43,9 @@ const ShowVisualOptions = ({ onSelect }) => {
     onSelect(selectedOption);
   };
 
+  const setOption = (option) => {
+    setSelectedOption(option);
+  };
   const handleCancel = () => {
     setIsModalOpen(false);
   };
@@ -62,17 +65,17 @@ const ShowVisualOptions = ({ onSelect }) => {
         open={isModalOpen}
         onOk={handleOk}
         onCancel={handleCancel}
-        width={800}
+        width="auto"
         // theme="dark"
         // footer={null}
       >
-        <div
+        {/* <div
           style={{
             width: 750,
           }}
-        >
-          {/* <LayoutGrid /> */}
-          {/* <Button
+        > */}
+        <LayoutGrid responseData={responseData} setOption={setOption} />
+        {/* <Button
             type="primary"
             onClick={toggleCollapsed}
             style={{
@@ -81,7 +84,7 @@ const ShowVisualOptions = ({ onSelect }) => {
           >
             {collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
           </Button> */}
-          <Menu
+        {/* <Menu
             defaultSelectedKeys={["1"]}
             defaultOpenKeys={["sub1"]}
             mode="inline"
@@ -90,7 +93,7 @@ const ShowVisualOptions = ({ onSelect }) => {
             items={responseData}
             onClick={handleMenuClick}
           />
-        </div>
+        </div> */}
       </Modal>
     </>
   );
