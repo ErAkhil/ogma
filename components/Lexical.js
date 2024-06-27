@@ -196,12 +196,16 @@ export default function LexicalEditor() {
       saveAs(blob, "template.docx");
     } catch (error) {
       console.log(error);
+      openNotification(
+        "topRight",
+        "Something went wrong.",
+        "Please try again!"
+      );
     }
   };
 
   return (
     <>
-      {console.log("Mounted")}
       <LexicalComposer initialConfig={editorConfig}>
         <div className={styles["editor-container"]}>
           <NoSSR>

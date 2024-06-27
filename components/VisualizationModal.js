@@ -1,11 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { Button, Modal, Menu } from "antd";
+import { useNotification } from "./NotificationContext";
 import LayoutGrid from "./LayoutGrid";
 
 const ShowVisualOptions = ({ onSelect }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState(null);
   const [responseData, setResponseData] = useState(null);
+
+  const openNotification = useNotification();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -20,8 +23,13 @@ const ShowVisualOptions = ({ onSelect }) => {
 
         setResponseData(jsonData);
       } catch (error) {
-        //console.error("Error fetching data:", error);
-        setResponseData(items);
+        console.error("Error fetching data:", error);
+        openNotification(
+          "topRight",
+          "Something went wrong.",
+          "Please try again!"
+        );
+        // setResponseData(items);
       }
     };
 

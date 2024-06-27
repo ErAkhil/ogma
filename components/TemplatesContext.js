@@ -1,8 +1,11 @@
 import React, { createContext, useState, useEffect } from "react";
+// import { useNotification } from "./NotificationContext";
 
 export const TemplatesContext = createContext();
 
 export const TemplatesProvider = ({ children }) => {
+  // const openNotification = useNotification();
+
   const [templatesData, setTemplatesData] = useState([]);
   const [selectedTemplate, setSelectedTemplate] = useState({});
 
@@ -19,6 +22,11 @@ export const TemplatesProvider = ({ children }) => {
       const jsonData = await response.json();
       setTemplatesData(jsonData);
     } catch (error) {
+      // openNotification(
+      //   "topRight",
+      //   "Something went wrong.",
+      //   "Please try again!"
+      // );
       console.error("Error fetching data:", error);
     }
   };
@@ -43,7 +51,12 @@ export const TemplatesProvider = ({ children }) => {
       return jsonData;
     } catch (error) {
       console.error("Error saving data:", error);
-      throw error;
+      // openNotification(
+      //   "topRight",
+      //   "Something went wrong.",
+      //   "Please try again!"
+      // );
+      // throw error;
     }
   };
 

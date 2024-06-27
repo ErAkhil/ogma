@@ -52,6 +52,11 @@ const App = () => {
       setResponseData(jsonData);
     } catch (error) {
       console.error("Error fetching data:", error);
+      openNotification(
+        "topRight",
+        "Something went wrong.",
+        "Please try again!"
+      );
     } finally {
       setLoadingExecute(false);
     }
@@ -78,6 +83,11 @@ const App = () => {
       openNotification("topRight", "Saved", "Your SQL query has been saved.");
     } catch (error) {
       console.error("Error fetching data:", error);
+      openNotification(
+        "topRight",
+        "Something went wrong.",
+        "Please try again!"
+      );
     } finally {
       setLoadingSave(false);
     }
