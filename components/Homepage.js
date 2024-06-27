@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Layout } from "antd";
 import InputBox from "./textArea";
 import CustomButton from "./Button";
-import QueryData from "./Querydata";
+import QueryData from "./QueryData";
 
 const { Header, Content, Sider } = Layout;
 import Headers from "./Header";
