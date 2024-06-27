@@ -74,7 +74,11 @@ const ShowVisualOptions = ({ onSelect }) => {
             width: 750,
           }}
         > */}
-        <LayoutGrid responseData={responseData} setOption={setOption} />
+        <LayoutGrid
+          responseData={responseData}
+          setOption={setOption}
+          setSelectedOption={setSelectedOption}
+        />
         {/* <Button
             type="primary"
             onClick={toggleCollapsed}

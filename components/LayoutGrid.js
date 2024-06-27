@@ -1,9 +1,8 @@
 import React, { useState } from "react";
 import { Layout, Input, Button, Row, Col, Menu } from "antd";
-import QueryData from "./QueryData";
-import BarChart from "./echartsBar";
+import * as echarts from "echarts";
 
-const { Header, Sider, Content, Footer } = Layout;
+const { Header, Sider, Content } = Layout;
 
 const headerStyle = {
   textAlign: "center",
@@ -63,68 +62,146 @@ const chartStyle = {
   width: "100%",
   height: "100%",
 };
-const footerStyle = {
-  textAlign: "center",
-  color: "#fff",
-  backgroundColor: "#1a1a1a",
+
+const chartsData = {
+  Bar: [
+    {
+      key: "basicBar",
+      name: "Basic Bar",
+      type: "Bar",
+      data: [
+        { label: "Mon", value: 120 },
+        { label: "Tue", value: 200 },
+        { label: "Wed", value: 150 },
+        { label: "Thu", value: 80 },
+        { label: "Fri", value: 70 },
+        { label: "Sat", value: 110 },
+        { label: "Sun", value: 130 },
+      ],
+    },
+    {
+      key: "styledBar",
+      name: "Set Style of Single",
+      type: "Bar",
+      data: [
+        { label: "Mon", value: 120 },
+        { label: "Tue", value: 200 },
+        { label: "Wed", value: 150 },
+        { label: "Thu", value: 80 },
+        { label: "Fri", value: 70 },
+        { label: "Sat", value: 110 },
+        { label: "Sun", value: 130 },
+      ],
+    },
+  ],
+  Line: [
+    {
+      key: "basicLine",
+      name: "Basic Line",
+      type: "Line",
+      data: [150, 230, 224, 218, 135, 147, 260],
+    },
+    {
+      key: "stackedLine",
+      name: "Stacked Line",
+      type: "Line",
+      data: [120, 132, 101, 134, 90, 230, 210],
+    },
+  ],
+  Pie: [
+    {
+      key: "basicPie",
+      name: "Basic Pie",
+      type: "Pie",
+      data: [1048, 735, 580, 484, 300],
+    },
+    {
+      key: "donutPie",
+      name: "Donut Pie",
+      type: "Pie",
+      data: [1048, 735, 580, 484, 300],
+    },
+  ],
 };
 
-const LayoutGrid = ({ responseData, setOption }) => {
-  const [theme] = useState("dark");
-  const [selectedItem, setSelectedItem] = useState(null);
-  const [selectedCategory, setSelectedCategory] = useState("Bar");
+const renderChart = (type, data) => {
+  const chartDom = document.createElement("div");
+  chartDom.style.width = "100%";
+  chartDom.style.height = "100%";
+  const myChart = echarts.init(chartDom);
 
-  const onSelectItem = (item) => {
-    setSelectedItem(item);
-    setSelectedCategory(item.type);
-    setOption(item.data);
-  };
+  let option;
+  if (type === "Bar") {
+    option = {
+      xAxis: {
+        type: "category",
+        data: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      },
+      yAxis: { type: "value" },
+      series: [{ data: data, type: "bar" }],
+    };
+  } else if (type === "Line") {
+    option = {
+      xAxis: {
+        type: "category",
+        data: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      },
+      yAxis: { type: "value" },
+      series: [{ data: data, type: "line" }],
+    };
+  } else if (type === "Pie") {
+    option = {
+      series: [
+        {
+          type: "pie",
+          radius: "50%",
+          data: data.map((value, index) => ({
+            value,
+            name: `Data ${index + 1}`,
+          })),
+        },
+      ],
+    };
+  }
+
+  myChart.setOption(option);
+  return chartDom;
+};
+
+const LayoutGrid = ({ setOption, setSelectedOption }) => {
+  const [theme] = useState("dark");
+  const [selectedCategory, setSelectedCategory] = useState("Bar");
+  const [selectedItem, setSelectedItem] = useState(null);
 
   const handleMenuClick = (e) => {
-    const selected = responseData.find((item) => item.key === e.key);
-    onSelectItem(selected);
-  };
-
-  const renderContent = () => {
-    if (!selectedItem) {
-      return (
-        <div style={contentStyle}>
-          <h3 style={{ color: "#fff" }}>Select a visualization</h3>
-        </div>
-      );
-    }
-
-    return (
-      <Content style={contentStyle}>
-        <QueryData
-          columns={[]} // Add your columns definition here if needed
-          responseData={selectedItem.data}
-          queryId={selectedItem.key}
-          chartType={selectedItem.type}
-        />
-      </Content>
+    setSelectedCategory(e.keyPath[1]);
+    const selectedChart = chartsData[e.keyPath[1]].find(
+      (item) => item.key === e.key
     );
+    setSelectedItem(selectedChart);
+    setSelectedOption(selectedChart);
+    setOption(selectedChart.data);
   };
 
   const renderGrid = () => {
-    return responseData
-      .filter((item) => item.type === selectedCategory)
-      .map((item, index) => (
-        <Col key={index} xs={24} sm={12} md={8} lg={6} className="gutter-row">
+    return chartsData[selectedCategory].map((item, index) => (
+      <Col key={index} xs={24} sm={12} md={8} lg={6} className="gutter-row">
+        <div
+          style={item.key === selectedItem?.key ? selectedItemStyle : itemStyle}
+          onClick={() => (
+            setSelectedItem(item), setSelectedOption(item), setOption(item.data)
+          )}
+        >
           <div
-            style={
-              item.key === selectedItem?.key ? selectedItemStyle : itemStyle
+            style={chartStyle}
+            ref={(el) =>
+              el && el.appendChild(renderChart(item.type, item.data))
             }
-            onClick={() => onSelectItem(item)}
-          >
-            <div style={chartStyle}>
-              {item.type === "Bar" && <BarChart data={item.data} />}
-              {/* Add rendering logic for other chart types here */}
-            </div>
-            <div>{item.name}</div>
-          </div>
-        </Col>
-      ));
+          ></div>
+          <div>{item.name}</div>
+        </div>
+      </Col>
+    ));
   };
 
   return (
@@ -160,46 +237,35 @@ const LayoutGrid = ({ responseData, setOption }) => {
           mode="inline"
           onClick={handleMenuClick}
           selectedKeys={[selectedItem?.key]}
-          defaultOpenKeys={["Bar"]}
         >
-          <Menu.ItemGroup key="Bar" title="Bar Charts">
-            {responseData
-              .filter((item) => item.type === "Bar")
-              .map((item) => (
-                <Menu.Item key={item.key}>{item.name}</Menu.Item>
-              ))}
-          </Menu.ItemGroup>
-          <Menu.ItemGroup key="Line" title="Line Charts">
-            {responseData
-              .filter((item) => item.type === "Line")
-              .map((item) => (
-                <Menu.Item key={item.key}>{item.name}</Menu.Item>
-              ))}
-          </Menu.ItemGroup>
-          <Menu.ItemGroup key="Pie" title="Pie Charts">
-            {responseData
-              .filter((item) => item.type === "Pie")
-              .map((item) => (
-                <Menu.Item key={item.key}>{item.name}</Menu.Item>
-              ))}
-          </Menu.ItemGroup>
+          <Menu.SubMenu key="Bar" title="Bar Charts">
+            {chartsData.Bar.map((item) => (
+              <Menu.Item key={item.key}>{item.name}</Menu.Item>
+            ))}
+          </Menu.SubMenu>
+          <Menu.SubMenu key="Line" title="Line Charts">
+            {chartsData.Line.map((item) => (
+              <Menu.Item key={item.key}>{item.name}</Menu.Item>
+            ))}
+          </Menu.SubMenu>
+          <Menu.SubMenu key="Pie" title="Pie Charts">
+            {chartsData.Pie.map((item) => (
+              <Menu.Item key={item.key}>{item.name}</Menu.Item>
+            ))}
+          </Menu.SubMenu>
         </Menu>
       </Sider>
       <Layout>
         <Header style={headerStyle}>
-          {selectedItem ? selectedItem.name : "Chart Library"}
+          {selectedCategory === "Bar"
+            ? "Bar Charts"
+            : selectedCategory === "Line"
+            ? "Line Charts"
+            : "Pie Charts"}
         </Header>
         <Content style={contentStyle}>
           <Row gutter={[16, 16]}>{renderGrid()}</Row>
         </Content>
-        {/* <Footer style={footerStyle}>
-          <Button type="text" style={{ color: "#fff" }}>
-            Cancel
-          </Button>
-          <Button type="text" style={{ color: "#fff" }}>
-            Sure
-          </Button>
-        </Footer> */}
       </Layout>
     </Layout>
   );
