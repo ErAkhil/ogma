@@ -32,6 +32,8 @@ import ChartPlugin from "./lexical_plugins/ChartPlugin";
 import { ChartNode } from "./lexical_nodes/ChartNode";
 import { saveAs } from "file-saver";
 import UpdateTemplatePlugin from "./lexical_plugins/UpdateTemplatePlugin";
+import { NodeEventPlugin } from "@lexical/react/LexicalNodeEventPlugin";
+import { $getNodeByKey } from "lexical";
 
 function Placeholder() {
   return (
@@ -153,7 +155,6 @@ export default function LexicalEditor() {
   };
 
   const handleChange = (editorState) => {
-    // const editorData = JSON.stringify(editorState);
     setEditorState(JSON.stringify(editorState));
   };
 
@@ -190,6 +191,22 @@ export default function LexicalEditor() {
     }
   };
 
+  const handleLexicalOnClick = (event, editor) => {
+    const target = event.target.closest(".chart-node");
+    if (target) {
+      const nodeKey = target.getAttribute("data-lexical-node-key");
+      if (nodeKey) {
+        // editor.update(() => {
+        const node = $getNodeByKey(nodeKey);
+        if (node instanceof ChartNode) {
+          const chartData = node.getData();
+          console.log(chartData); // Do something with the chart data
+        }
+        // });
+      }
+    }
+  };
+
   return (
     <>
       <LexicalComposer initialConfig={editorConfig}>
@@ -219,6 +236,11 @@ export default function LexicalEditor() {
             <ListMaxIndentLevelPlugin maxDepth={7} />
             <MarkdownShortcutPlugin transformers={TRANSFORMERS} />
             <UpdateTemplatePlugin />
+            <NodeEventPlugin
+              nodeType={ChartNode}
+              eventType={"click"}
+              eventListener={(e) => handleLexicalOnClick(e)}
+            />
             {/* {barData && (
               <div>
                 <BarChart data={barData} onBarClick={handleBarClick}></BarChart>

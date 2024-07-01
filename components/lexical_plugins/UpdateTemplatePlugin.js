@@ -1,3 +1,5 @@
+/* This component will update the templates data on click of the templates option. */
+
 import { useEffect, useContext } from "react";
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
 import { TemplatesContext } from "./../TemplatesContext";
@@ -15,7 +17,6 @@ const UpdateTemplatePlugin = () => {
   }
 
   useEffect(() => {
-    console.log("selectedTemplate", selectedTemplate);
     if (selectedTemplate && !_.isEmpty(selectedTemplate.template_data)) {
       const editorStateJSONString = selectedTemplate.template_data.content;
       updateLexicalEditorStates(editorStateJSONString);

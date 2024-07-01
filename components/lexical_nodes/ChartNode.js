@@ -16,8 +16,15 @@ export class ChartNode extends DecoratorBlockNode {
     this.__data = data;
   }
 
+  // createDOM(config) {
+  //   const div = document.createElement("div");
+  //   return div;
+  // }
+
   createDOM(config) {
     const div = document.createElement("div");
+    div.classList.add("chart-node");
+    div.setAttribute("data-lexical-node-key", this.getKey());
     return div;
   }
 
