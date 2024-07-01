@@ -15,12 +15,14 @@ export const TemplatesProvider = ({ children }) => {
 
   const fetchTemplates = async () => {
     try {
-      const response = await fetch("http://localhost:8000/getTemplates");
-      if (!response.ok) {
-        throw new Error("Network response was not ok");
+      const res = await fetch("http://localhost:8000/getTemplates");
+
+      const jsonData = await res.json();
+
+      if (jsonData.success) {
+        const response = jsonData.response;
+        setTemplatesData(response);
       }
-      const jsonData = await response.json();
-      setTemplatesData(jsonData);
     } catch (error) {
       // openNotification(
       //   "topRight",
@@ -33,7 +35,7 @@ export const TemplatesProvider = ({ children }) => {
 
   const saveTemplate = async (template) => {
     try {
-      const response = await fetch("http://localhost:8000/saveTemplate", {
+      const res = await fetch("http://localhost:8000/saveTemplate", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -41,14 +43,14 @@ export const TemplatesProvider = ({ children }) => {
         body: JSON.stringify(template),
       });
 
-      if (!response.ok) {
-        throw new Error("Network response was not ok");
-      }
+      const jsonData = await res.json();
 
-      const jsonData = await response.json();
-      setSelectedTemplate(jsonData);
-      fetchTemplates();
-      return jsonData;
+      const response = jsonData.response;
+      if (jsonData.success) {
+        setSelectedTemplate(response);
+        fetchTemplates();
+      }
+      return response;
     } catch (error) {
       console.error("Error saving data:", error);
       // openNotification(

@@ -1,19 +1,20 @@
 import React, { useEffect, useState } from "react";
-import { Layout } from "antd";
+import { Layout, Alert } from "antd";
 import InputBox from "./textArea";
 import CustomButton from "./Button";
 import QueryData from "./QueryData";
-
-const { Header, Content, Sider } = Layout;
 import Headers from "./Header";
 import MenuBar from "../components/Menu";
 import { useNotification } from "./NotificationContext";
 import { PoweroffOutlined } from "@ant-design/icons";
 import { Button, Flex } from "antd";
+import _ from "lodash";
+
+const { Header, Content, Sider } = Layout;
 
 const App = () => {
   const [sqlQuery, setQuery] = useState("");
-  const [responseData, setResponseData] = useState(null);
+  const [responseData, setResponseData] = useState([]);
   const [queryData, setQueryData] = useState({
     id: null,
     queryTitle: "Untitled",
@@ -21,6 +22,7 @@ const App = () => {
   });
   const [loadingSave, setLoadingSave] = useState(false);
   const [loadingExecute, setLoadingExecute] = useState(false);
+  const [showErrorMessage, setShowError] = useState("");
 
   const openNotification = useNotification();
 
@@ -35,7 +37,7 @@ const App = () => {
   async function handleExecute() {
     setLoadingExecute(true);
     try {
-      const response = await fetch("http://localhost:8000/executeQuery", {
+      const res = await fetch("http://localhost:8000/executeQuery", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -43,13 +45,17 @@ const App = () => {
         body: JSON.stringify({ query: queryData.sqlQuery }),
       });
 
-      if (!response.ok) {
-        throw new Error("Network response was not ok");
+      const jsonData = await res.json();
+
+      if (!jsonData.success) {
+        if (jsonData.code === 420) {
+          setShowError(jsonData.message);
+          return;
+        }
       }
 
-      const jsonData = await response.json();
-
-      setResponseData(jsonData);
+      openNotification("topRight", "", `${jsonData.message}`);
+      setResponseData(jsonData.response);
     } catch (error) {
       console.error("Error fetching data:", error);
       openNotification(
@@ -65,7 +71,7 @@ const App = () => {
   async function handleSave() {
     setLoadingSave(true);
     try {
-      const response = await fetch("http://localhost:8000/saveQuery", {
+      const res = await fetch("http://localhost:8000/saveQuery", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -73,28 +79,34 @@ const App = () => {
         body: JSON.stringify(queryData),
       });
 
-      if (!response.ok) {
-        throw new Error("Network response was not ok");
+      const jsonData = await res.json();
+      const response = jsonData.response;
+
+      if (jsonData.success) {
+        const updatedJsonData = { ...queryData, id: response.id };
+        setQueryData(updatedJsonData);
       }
 
-      const jsonData = await response.json();
-      const updatedJsonData = { ...queryData, id: jsonData.id };
-      setQueryData(updatedJsonData);
-      openNotification("topRight", "Saved", "Your SQL query has been saved.");
+      openNotification("topRight", "", `${jsonData.message}`);
+      // openNotification("topRight", "Saved", "Your SQL query has been saved.");
     } catch (error) {
       console.error("Error fetching data:", error);
       openNotification(
         "topRight",
-        "Something went wrong.",
-        "Please try again!"
+        "Something went wrong. Please try again!",
+        ""
       );
     } finally {
       setLoadingSave(false);
     }
   }
 
+  const onCloseAlert = () => {
+    setShowError("");
+  };
+
   // Define columns for the table
-  const columns = responseData
+  const columns = !_.isEmpty(responseData)
     ? Object.keys(responseData[0]).map((key) => ({
         title: key,
         dataIndex: key,
@@ -125,6 +137,21 @@ const App = () => {
               value={queryData.sqlQuery}
               onChange={handleQueryChange}
             ></InputBox>
+            {showErrorMessage && (
+              <Alert
+                message={showErrorMessage}
+                type="error"
+                closable
+                showIcon
+                colorErrorBg="#ffccc7"
+                onClose={onCloseAlert}
+                style={{
+                  backgroundColor:
+                    "#f8d7da" /* Customize the background color */,
+                  width: "fit-content",
+                }}
+              />
+            )}
 
             <div
               style={{ display: "flex", justifyContent: "end", padding: 10 }}
@@ -149,7 +176,7 @@ const App = () => {
               </div>
             </div>
             <div style={{ paddingTop: "5vh" }}>
-              {responseData && (
+              {!_.isEmpty(responseData) && (
                 <QueryData
                   columns={columns}
                   responseData={responseData}

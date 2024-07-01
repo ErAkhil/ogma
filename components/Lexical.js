@@ -136,24 +136,10 @@ export default function LexicalEditor() {
         // vis_data: barData,
       },
     };
+
     try {
       const savedTemplate = await saveTemplate(reqData);
       setTemplateId(savedTemplate.id);
-      // const response = await fetch("http://localhost:8000/saveTemplate", {
-      //   method: "POST",
-      //   headers: {
-      //     "Content-Type": "application/json",
-      //   },
-      //   body: JSON.stringify(reqData),
-      // });
-
-      // if (!response.ok) {
-      //   throw new Error("Network response was not ok");
-      // }
-
-      // const jsonData = await response.json();
-
-      // setTemplateId(jsonData.id);
 
       openNotification(
         "topRight",

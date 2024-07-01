@@ -32,8 +32,8 @@ export const NotificationProvider = ({ children }) => {
 
   const openNotification = (placement, message, description) => {
     api.info({
-      message: message || `Notification ${placement}`,
-      description: description || "This is the content of the notification.",
+      message: message,
+      description: description,
       placement,
     });
   };

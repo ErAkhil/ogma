@@ -17,38 +17,12 @@ const QueryData = ({ columns, responseData, queryId }) => {
 
   const openNotification = useNotification();
 
-  // const [data, setData] = useState({
-  //   id: queryId,
-  //   type: "bar",
-  //   barData: {
-  //     label: "",
-  //     value: "",
-  //   },
-  // });
-
   const barData = responseData.map((item) => {
     return {
       label: item[xAxis],
       value: item[yAxis],
     };
   });
-
-  // useEffect(() => {
-  //   const barData = responseData.map((item) => {
-  //     return {
-  //       label: item[xAxis],
-  //       value: item[yAxis],
-  //     };
-  //   });
-
-  //   const dataFormat = {
-  //     id: queryId,
-  //     type: "bar",
-  //     barData: barData,
-  //   };
-
-  //   setData(dataFormat);
-  // }, []);
 
   const handleSwitchChange = (checked) => {
     setShowSecond(checked);
@@ -100,15 +74,19 @@ const QueryData = ({ columns, responseData, queryId }) => {
 
   return (
     <div>
-      <div className={styles.switchContainer}>
-        <Switch
-          className={styles.customSwitch}
-          checked={showSecond}
-          onChange={handleSwitchChange}
-          trackPadding={10}
-          style={{ color: "white" }}
-        />
-        <p style={{ color: "white" }}>Visualization</p>
+      <div className={styles.switchContainer} style={{ paddingRight: "10px" }}>
+        <div style={{ paddingRight: "10px" }}>
+          <Switch
+            className={styles.customSwitch}
+            checked={showSecond}
+            onChange={handleSwitchChange}
+            trackPadding={10}
+            style={{ color: "white" }}
+          />
+        </div>
+        <p style={{ color: "white", fontWeight: "500", fontSize: "medium" }}>
+          Visualization
+        </p>
       </div>
       <br />
       <br />
@@ -139,14 +117,16 @@ const QueryData = ({ columns, responseData, queryId }) => {
                 </Option>
               ))}
             </Select>
-            <div className={styles.saveVis}>
-              <CustomButton
-                text="Save Visualisation"
-                onClick={handleSaveVisualisation}
-                disabled={!queryId}
-                style={!queryId && { background: "#1677ff", color: "white" }}
-              ></CustomButton>
-            </div>
+            {queryId && (
+              <div className={styles.saveVis}>
+                <CustomButton
+                  text="Save Visualisation"
+                  onClick={handleSaveVisualisation}
+                  disabled={!queryId}
+                  style={!queryId && { background: "#1677ff", color: "white" }}
+                ></CustomButton>
+              </div>
+            )}
           </div>
           <BarChart data={barData} />
         </>
