@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
+import { ChartNode } from "../lexical_nodes/ChartNode";
 import {
   $getSelection,
   $isRangeSelection,
@@ -20,12 +21,24 @@ const ChartPlugin = ({ chartData }) => {
         const chartNode = $createChartNode(chartData);
         editor.update(() => {
           const selection = $getSelection();
+
           if ($isRangeSelection(selection)) {
             const anchorNode = selection.anchor.getNode();
             const rootNode = anchorNode.getTopLevelElementOrThrow();
-            rootNode.insertAfter(chartNode);
+            const existingChartNode = rootNode
+              .getChildren()
+              .find((node) => node instanceof ChartNode);
+            //$getRoot().append(chartNode);
+            if (existingChartNode) {
+              //existingChartNode.remove();
+              existingChartNode.replace($createChartNode(chartData));
+            } else {
+              rootNode.append($createChartNode(chartData));
+            }
+            // rootNode.append(chartNode);
           }
         });
+
         return true;
       },
       COMMAND_PRIORITY_EDITOR

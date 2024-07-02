@@ -1,4 +1,4 @@
-import { useState, useEffect, useContext } from "react";
+import { useState, useEffect, useContext, useRef } from "react";
 import ExampleTheme from "./themes/ExampleTheme";
 import { LexicalComposer } from "@lexical/react/LexicalComposer";
 import { RichTextPlugin } from "@lexical/react/LexicalRichTextPlugin";
@@ -35,6 +35,23 @@ import UpdateTemplatePlugin from "./lexical_plugins/UpdateTemplatePlugin";
 import { NodeEventPlugin } from "@lexical/react/LexicalNodeEventPlugin";
 import { $getNodeByKey } from "lexical";
 
+const createBarChart = (title, queryData) => {
+  const xAxisData = queryData.map((item) => item.label);
+  const yAxisData = queryData.map((item) => item.value);
+
+  return {
+    title: title || "New Bar Chart",
+    data: queryData,
+    xAxis: xAxisData,
+    yAxis: yAxisData,
+    series: [
+      {
+        type: "bar",
+        data: yAxisData,
+      },
+    ],
+  };
+};
 function Placeholder() {
   return (
     <div className={styles["editor-placeholder"]}>Enter some rich text...</div>
@@ -42,6 +59,7 @@ function Placeholder() {
 }
 
 export default function LexicalEditor() {
+  const editorRef = useRef(null);
   const lexicalEditorConfig = {
     // editorState:
     //   '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"jkdadjkdsk ","type":"text","version":1}],"direction":"ltr","format":"center","indent":0,"type":"paragraph","version":1,"textFormat":0}],"direction":"ltr","format":"","indent":0,"type":"root","version":1}}',
@@ -84,6 +102,7 @@ export default function LexicalEditor() {
   const [yValue, setYValue] = useState(0);
   const [wValue, setWValue] = useState(0);
   const [hValue, setHValue] = useState(0);
+  const [propertyData, setPropertyData] = useState(null);
 
   const openNotification = useNotification();
 
@@ -110,6 +129,13 @@ export default function LexicalEditor() {
     if (selectedTemplate) {
       setTemplateId(selectedTemplate.id);
       setTemplateName(selectedTemplate.template_name);
+      if (selectedTemplate.template_data) {
+        setEditorConfig((prevConfig) => ({
+          ...prevConfig,
+          editorState: selectedTemplate.template_data.content,
+        }));
+        setBarData(selectedTemplate.template_data.vis_data || null);
+      }
     }
 
     // if (selectedTemplate && selectedTemplate.template_data) {
@@ -150,7 +176,7 @@ export default function LexicalEditor() {
       );
       // showNotify("topRight");
     } catch (error) {
-      console.error("Error fetching data:", error);
+      console.error("Error  saving template:", error);
     }
   };
 
@@ -201,15 +227,59 @@ export default function LexicalEditor() {
         if (node instanceof ChartNode) {
           const chartData = node.getData();
           console.log(chartData); // Do something with the chart data
+          let data = {};
+          data.data = chartData;
+          let xAxisData = [];
+          let yAxisData = [];
+          chartData &&
+            chartData.map((item) => {
+              xAxisData.push(item.label);
+              yAxisData.push(item.value);
+            });
+          // chartData
+          //   ? ((data["xAxis"] = xAxisData), (data["yAxis"] = yAxisData))
+          //   : null;
+          // setPropertyData(data);
+          data["xAxis"] = xAxisData;
+          data["yAxis"] = yAxisData;
+          setPropertyData(data);
         }
         // });
       }
     }
   };
+  const updateChartData = (data) => {
+    setPropertyData(data);
+    console.log(propertyData, "Property Data", barData, "Bar Data");
+    setBarData(data.data);
+    if (editorRef.current) {
+      editorRef.current.update(() => {
+        const chartNode = $getNodeByKey(data.nodeKey); // Ensure `nodeKey` is correctly set
+        if (chartNode && chartNode instanceof ChartNode) {
+          chartNode.setData(data);
+        }
+      });
+    }
+  };
+  // const updateChartData = (key, value) => {
+  //   console.log("key", key, value);
+  //   setPropertyData((prevData) => ({
+  //     ...prevData,
+  //     [key]: value,
+  //   }));
+  //   //setBarData(propertyData);
+  //   console.log("pd", propertyData, barData);
+  // };
+  const handleQuerySelect = (queryData) => {
+    if (propertyData) {
+      const newChartData = createBarChart(propertyData.title, queryData);
+      updateChartData(newChartData);
+    }
+  };
 
   return (
     <>
-      <LexicalComposer initialConfig={editorConfig}>
+      <LexicalComposer initialConfig={editorConfig} editorRef={editorRef}>
         <div className={styles["editor-container"]}>
           <NoSSR>
             <ToolbarPlugin onSelectState={handleChildStateChange} />
@@ -259,7 +329,13 @@ export default function LexicalEditor() {
           </div>
         </div>
       </LexicalComposer>
-      <PropertyBar x={xValue} y={yValue} />
+      {/* <PropertyBar x={xValue} y={yValue} /> */}
+      <PropertyBar
+        chartData={propertyData}
+        updateChartData={updateChartData}
+        chartType="bar"
+        onQuerySelect={handleQuerySelect}
+      />
     </>
   );
 }
